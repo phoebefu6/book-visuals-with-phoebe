@@ -20,6 +20,9 @@ button.primary { background:var(--main); border-color:var(--main); color:#FFFFFF
 button.primary:hover { filter:brightness(1.12); }
 button.ic { padding:5px 8px; min-width:32px; }
 select, input[type=text], input[type=search] { border:1px solid var(--hair); border-radius:10px; padding:5px 8px; background:var(--paper); }
+.home { flex:0 0 auto; font:600 13px var(--body); color:var(--main); text-decoration:none; border:1.5px solid var(--main); border-radius:999px; padding:5px 12px; margin-right:6px; }
+.home:hover { background:var(--tint); }
+.home[hidden] { display:none; }
 .top { display:flex; align-items:center; gap:6px; padding:8px 12px; border-bottom:1px solid var(--hair); flex-wrap:nowrap; white-space:nowrap; }
 .top > * { flex:none; }
 .top .grow { flex:1 1 0; min-width:0; }
@@ -120,38 +123,17 @@ select, input[type=text], input[type=search] { border:1px solid var(--hair); bor
 .ol .d0 > .r .tx { font:600 18px var(--head); color:var(--main); }
 .badge-ic { display:inline-flex; vertical-align:-3px; margin-right:3px; }
 .note-tag { color:var(--muted); font-size:11px; margin-left:6px; }
-/* illustrated cards */
-.ill-bar { display:flex; flex-direction:column; gap:10px; margin-bottom:18px; }
-.ill-row { display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
-.ill-row .pk { font:600 12px var(--head); color:var(--muted); min-width:130px; }
-.chip { display:inline-flex; gap:8px; align-items:center; border:1px solid var(--hair); border-radius:12px; padding:4px 10px 4px 4px; background:var(--paper); cursor:pointer; font-size:13px; }
-.chip img { width:44px; height:33px; object-fit:cover; border-radius:8px; display:block; background:var(--mist); }
-.chip.on { border-color:var(--main); box-shadow:0 0 0 1px var(--main); color:var(--main); font-weight:500; }
-.icards { display:grid; grid-template-columns:repeat(auto-fill, minmax(460px, 1fr)); gap:22px; align-items:start; }
-.icard { border:1px solid var(--hair); border-radius:12px; overflow:hidden; background:var(--paper); }
-.icard .art { position:relative; aspect-ratio:4/3; background:var(--mist); }
-.icard .art img { width:100%; height:100%; object-fit:cover; display:block; }
-.icard .bdg { position:absolute; width:30px; height:30px; border-radius:50%; background:var(--paper); color:var(--ink); border:2px solid var(--ink); font:600 13px var(--head); display:flex; align-items:center; justify-content:center; box-shadow:0 1px 3px rgba(31,30,61,.25); }
-.icard .miss { position:absolute; inset:14px; border:2px dashed var(--hair); border-radius:12px; display:flex; flex-direction:column; gap:8px; align-items:center; justify-content:center; text-align:center; color:var(--muted); padding:18px; }
-.icard .tx { padding:14px 16px 16px; }
-.icard .tt { font:600 17px/1.3 var(--head); margin-bottom:8px; }
-.icard ol { margin:0; padding-left:22px; display:flex; flex-direction:column; gap:5px; }
-.icard .cap { color:var(--muted); font-size:11.5px; margin-top:10px; }
-.gal { display:grid; grid-template-columns:repeat(auto-fill, minmax(300px, 1fr)); gap:14px; margin-bottom:22px; }
-.gal .gs { border:1px solid var(--hair); border-radius:12px; padding:10px; cursor:pointer; background:var(--paper); }
-.gal .gs.on { border-color:var(--main); box-shadow:0 0 0 1px var(--main); }
-.gal .gs .im { display:grid; grid-template-columns:1fr 1fr; gap:6px; }
-.gal .gs img { width:100%; aspect-ratio:4/3; object-fit:cover; border-radius:8px; display:block; background:var(--mist); }
-.gal .gs .nm { font:600 13px var(--head); margin-top:8px; }
-.gal .gs .src { color:var(--muted); font-size:11px; }
+.orig { display:block; color:var(--muted); font-size:0.88em; font-family:var(--body), 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans SC', 'Microsoft YaHei', sans-serif; margin-top:1px; }
+.ol .r .orig { display:inline; margin-left:10px; }
 @media print { .top, .panel, .zoomctl { display:none; } body { overflow:visible; } }
 </style>
 </head>
 <body>
 <div class="top">
+  <a class="home" id="homeLink" href="../../index.html" title="Back to all books">&larr; Home</a>
   <div class="doc-title" id="docTitle"></div>
   <div class="seg" id="views">
-    <button data-v="mind" class="on">Mind map</button><button data-v="cards">Cards</button><button data-v="illus">Illustrated</button><button data-v="canvas">Canvas</button><button data-v="timeline">Timeline</button><button data-v="outline">Outline</button>
+    <button data-v="mind" class="on">Mind map</button><button data-v="cards">Cards</button><button data-v="timeline">Timeline</button><button data-v="outline">Outline</button>
   </div>
   <div class="grow"></div>
   <button class="ic" id="undo" title="Undo (Cmd/Ctrl+Z)">&#8630;</button>
@@ -189,7 +171,6 @@ select, input[type=text], input[type=search] { border:1px solid var(--hair); bor
         <tr><td>Arrow keys</td><td>Move between topics</td></tr>
         <tr><td>Drag background</td><td>Pan</td></tr>
         <tr><td>Cmd/Ctrl + wheel, pinch</td><td>Zoom</td></tr>
-        <tr><td>Canvas view</td><td>Drag topics anywhere</td></tr>
         <tr><td>Cmd/Ctrl+Z</td><td>Undo (Shift for redo)</td></tr>
         <tr><td>Cmd/Ctrl+S</td><td>Save as new HTML</td></tr>
         <tr><td>Outline view</td><td>Enter, Tab, Shift+Tab to restructure</td></tr>
@@ -199,14 +180,14 @@ select, input[type=text], input[type=search] { border:1px solid var(--hair); bor
   </div>
   <aside class="panel" id="panel"></aside>
 </div>
-<script id="map-data" type="application/json">{"meta":{"subtitle":"Selected Works of Mao Zedong, Vols 1-7 (Jinghuo edition), 1925-1976","aha":"One method runs through all seven volumes: investigate the concrete case, find the principal contradiction, act on it, then test the result in practice.","source":"\u6bdb\u6cfd\u4e1c\u9009\u96c6 (Selected Works) EPUB, Vols 1-5 official plus Vols 6-7 unofficial Jinghuo compilation","theme":"phoebe","showIdea":true,"sketch":"<svg class=\"sketch\" viewBox=\"0 0 620 170\" role=\"img\" aria-label=\"The method that runs through the book: investigate the concrete case, find the principal contradiction, act through the masses, test in practice, and loop back.\">\n  <g fill=\"none\" stroke=\"#1F1E3D\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n    <path d=\"M14 38 Q12 24 26 23 L120 21 Q134 22 133 36 L134 78 Q133 92 119 91 L27 93 Q13 92 14 78 Z\" fill=\"#A6D3FA\"/>\n    <path d=\"M168 37 Q167 23 181 22 L275 23 Q288 24 288 37 L287 79 Q286 92 273 92 L182 91 Q168 91 168 78 Z\" stroke=\"#433A8E\" stroke-width=\"2.4\"/>\n    <path d=\"M323 36 Q322 22 336 22 L431 21 Q444 22 444 36 L445 78 Q444 92 430 92 L337 93 Q323 92 323 79 Z\"/>\n    <path d=\"M478 36 Q478 23 492 22 L592 23 Q606 23 606 37 L605 79 Q605 92 591 92 L493 92 Q478 91 478 78 Z\" fill=\"#F5D3E6\"/>\n    <path d=\"M137 57 Q150 54 163 57 M156 51 L164 57 L156 63\"/>\n    <path d=\"M292 57 Q305 60 318 57 M311 51 L319 57 L311 63\"/>\n    <path d=\"M448 57 Q461 54 474 57 M467 51 L475 57 L467 63\"/>\n    <path d=\"M542 96 C 540 140, 330 142, 74 138 C 60 136, 70 110, 74 98\" stroke=\"#433A8E\" stroke-width=\"2.2\"/>\n    <path d=\"M67 106 L74 96 L80 107\" stroke=\"#433A8E\" stroke-width=\"2.2\"/>\n    <circle cx=\"228\" cy=\"57\" r=\"44\" stroke=\"#433A8E\" stroke-width=\"1.2\" stroke-dasharray=\"3 5\"/>\n  <\/g>\n  <g font-family=\"Caveat, 'Bradley Hand', 'Comic Sans MS', cursive\" fill=\"#1F1E3D\" text-anchor=\"middle\" font-size=\"16\">\n    <text x=\"74\" y=\"52\">Investigate<\/text><text x=\"74\" y=\"74\">the real case<\/text>\n    <text x=\"228\" y=\"52\" fill=\"#433A8E\">Find the main<\/text><text x=\"228\" y=\"74\" fill=\"#433A8E\">contradiction<\/text>\n    <text x=\"384\" y=\"52\">Act through<\/text><text x=\"384\" y=\"74\">the masses<\/text>\n    <text x=\"542\" y=\"52\">Test it<\/text><text x=\"542\" y=\"74\">in practice<\/text>\n    <text x=\"310\" y=\"162\" font-size=\"17\" fill=\"#6B6A85\">loop back - theory gets corrected by the next round of practice<\/text>\n  <\/g>\n<\/svg>"},"groups":{"A":{"name":"Winning power 1925-1949"},"B":{"name":"The method"},"C":{"name":"Ruling 1949-1976"}},"root":{"text":"Selected Works of Mao Zedong","kids":[{"text":"Who are our friends, who are our enemies","emoji":"\ud83d\udd0d","group":"A","side":"right","date":"1925-27","layout":"pyramid","note":"\u4e2d\u56fd\u793e\u4f1a\u5404\u9636\u7ea7\u7684\u5206\u6790 (Analysis of the Classes in Chinese Society); \u6e56\u5357\u519c\u6c11\u8fd0\u52a8\u8003\u5bdf\u62a5\u544a (Report on the Peasant Movement in Hunan)","kids":[{"text":"Sort society into classes before picking sides","icons":["target"],"id":"ne0d0bc41"},{"text":"Landlords and compradors: the targets","id":"nc599f569"},{"text":"Petty bourgeoisie and middle peasants: to be won over","id":"n4dd5e285"},{"text":"Poor peasants are the main force, not urban workers alone","bold":true,"id":"nea09e45d"},{"text":"Hunan report: peasant associations take local power","note":"Field investigation of 5 counties, 1927","id":"nbbd68420"},{"text":"Calls the movement 'very good', not 'terrible'","note":"\u7cdf\u5f97\u5f88 vs \u597d\u5f97\u5f88 (terrible vs very good)","id":"n1a425ccd"}],"id":"ndf7cdbfe"},{"text":"Red bases in the countryside","emoji":"\ud83d\udd25","group":"A","side":"right","date":"1928-34","layout":"steps","note":"\u4e95\u5188\u5c71\u7684\u6597\u4e89 (Struggle in the Jinggang Mountains); \u661f\u661f\u4e4b\u706b\uff0c\u53ef\u4ee5\u71ce\u539f (A Single Spark Can Start a Prairie Fire); \u53cd\u5bf9\u672c\u672c\u4e3b\u4e49 (Oppose Book Worship)","kids":[{"text":"Red regimes survive in the gaps between warlords","id":"nc48bf838"},{"text":"Base area + army + land reform + local power","icons":["link"],"id":"n565b68ef"},{"text":"Party commands the gun, not the reverse","note":"\u5173\u4e8e\u7ea0\u6b63\u515a\u5185\u7684\u9519\u8bef\u601d\u60f3 (On Correcting Mistaken Ideas in the Party)","id":"n878067c2"},{"text":"A single spark: small bases can spread nationwide","id":"n07adfb84"},{"text":"No investigation, no right to speak","icons":["star"],"hl":"#E3E4FD","note":"\u6ca1\u6709\u8c03\u67e5\uff0c\u6ca1\u6709\u53d1\u8a00\u6743 - from \u53cd\u5bf9\u672c\u672c\u4e3b\u4e49 (Oppose Book Worship), 1930","id":"ncdfbe2d1"},{"text":"Field method: small meetings, detailed rural class surveys","note":"\u8c03\u67e5\u7684\u6280\u672f (Techniques of Investigation); \u600e\u6837\u5206\u6790\u519c\u6751\u9636\u7ea7 (How to Differentiate Rural Classes)","id":"n1f259b46"}],"id":"n630f7d48"},{"text":"On Practice and On Contradiction","emoji":"\ud83d\udca1","group":"B","side":"left","date":"1937","layout":"cycle","note":"\u5b9e\u8df5\u8bba (On Practice); \u77db\u76fe\u8bba (On Contradiction), both 1937 Yan'an lectures","kids":[{"text":"Knowledge starts from practice, perception first","id":"nf1ca31b4"},{"text":"Rise from perception to concepts and theory","id":"nc551acc2"},{"text":"Return theory to practice to test and correct it","id":"n17f5f1d4"},{"text":"Every thing holds contradictions; they drive change","id":"n3a5ecd3f"},{"text":"Find the principal contradiction and grip it","bold":true,"id":"n4e970db9"},{"text":"Contradictions shift; the principal one changes over time","id":"nfa12497c"}],"id":"n10102a93"},{"text":"Strategy of a weaker army","emoji":"\u2694\ufe0f","group":"A","side":"left","date":"1936-38","layout":"grid","note":"\u4e2d\u56fd\u9769\u547d\u6218\u4e89\u7684\u6218\u7565\u95ee\u9898 (Problems of Strategy in China's Revolutionary War); \u6297\u65e5\u6e38\u51fb\u6218\u4e89\u7684\u6218\u7565\u95ee\u9898 (Guerrilla War); \u8bba\u6301\u4e45\u6218 (On Protracted War)","kids":[{"text":"Study the specific laws of this war, not war in general","id":"nff186854"},{"text":"Active defence: retreat to lure, then counterattack","id":"n0f754508"},{"text":"Concentrate superior force to wipe out one unit at a time","id":"na0095e0c"},{"text":"Protracted war: three stages, defence to stalemate to counter-offensive","icons":["clock"],"id":"n216a38fc"},{"text":"Neither quick victory nor national defeat","note":"\u9a73\u4ea1\u56fd\u8bba / \u901f\u80dc\u8bba (refutes the national-subjugation and quick-victory theories)","id":"n4e8d67e4"},{"text":"War is politics; the army and the people are the root of victory","note":"\u5175\u6c11\u662f\u80dc\u5229\u4e4b\u672c (army and people are the foundation of victory)","id":"n6ade3cf8"},{"text":"Political power grows out of the barrel of a gun","note":"\u6218\u4e89\u548c\u6218\u7565\u95ee\u9898 (Problems of War and Strategy), 1938","id":"nbb814560"}],"id":"nf17a8b8f"},{"text":"New Democracy and the Yan'an rectification","emoji":"\ud83d\udcdc","group":"A","side":"right","date":"1939-45","note":"\u65b0\u6c11\u4e3b\u4e3b\u4e49\u8bba (On New Democracy); \u6574\u987f\u515a\u7684\u4f5c\u98ce (Rectify the Party's Style of Work); \u5728\u5ef6\u5b89\u6587\u827a\u5ea7\u8c08\u4f1a\u4e0a\u7684\u8bb2\u8bdd (Talks at the Yan'an Forum on Literature and Art); \u8bba\u8054\u5408\u653f\u5e9c (On Coalition Government)","kids":[{"text":"Two-stage revolution: new democracy first, socialism later","id":"nc9d47451"},{"text":"United front with allies, while keeping party independence","icons":["link"],"id":"naba400f5"},{"text":"Rectify style: against subjectivism, sectarianism, stereotyped writing","id":"n627139cb"},{"text":"Seek truth from facts","note":"\u5b9e\u4e8b\u6c42\u662f (seek truth from facts) - from \u6539\u9020\u6211\u4eec\u7684\u5b66\u4e60 (Reform Our Study), 1941","id":"nc8a69520"},{"text":"Art and literature should serve workers, peasants, soldiers","icons":["question"],"id":"n8520547d"},{"text":"Mass line: from the masses, to the masses","bold":true,"id":"naeb2760c"}],"id":"n7ea59b9f"},{"text":"From civil war to the new state","emoji":"\ud83d\udea9","group":"A","side":"right","date":"1945-49","note":"Vol 4: \u548c\u65af\u7279\u6717\u7684\u8c08\u8bdd (Talk with Anna Louise Strong); \u8bba\u4eba\u6c11\u6c11\u4e3b\u4e13\u653f (On the People's Democratic Dictatorship); \u522b\u4e86\uff0c\u53f8\u5f92\u96f7\u767b (Farewell, Leighton Stuart)","kids":[{"text":"All reactionaries are paper tigers","note":"1946 talk with Anna Louise Strong","id":"n007c0030"},{"text":"Fight Chiang's offensive by giving up land, keeping forces","id":"n74ad6d44"},{"text":"Ten military principles for the decisive campaigns","id":"ne635fa44"},{"text":"Second plenum: shift the work from village to city","id":"n3a0ab7c0"},{"text":"People's democratic dictatorship defines the new state","id":"ne161679f"},{"text":"Lean to one side: align with the Soviet Union","id":"n6dde3291"}],"id":"n47b027c6"},{"text":"Building a socialist state","emoji":"\ud83c\udfd7\ufe0f","group":"C","side":"left","date":"1949-57","layout":"steps","note":"Vol 5: \u8bba\u5341\u5927\u5173\u7cfb (On the Ten Major Relationships); \u5173\u4e8e\u6b63\u786e\u5904\u7406\u4eba\u6c11\u5185\u90e8\u77db\u76fe\u7684\u95ee\u9898 (On the Correct Handling of Contradictions Among the People)","kids":[{"text":"Land reform, Korean War, three-anti and five-anti campaigns","id":"n9fcd7f78"},{"text":"Fast collectivisation of farming and private business","id":"n5ef7a3c7"},{"text":"Ten Major Relationships: balance heavy and light, centre and local","bold":true,"id":"nba73d240"},{"text":"Two kinds of contradiction: with enemies vs among the people","id":"n644ab684"},{"text":"Hundred flowers invited open criticism","note":"\u767e\u82b1\u9f50\u653e\u3001\u767e\u5bb6\u4e89\u9e23 (let a hundred flowers bloom, a hundred schools contend)","id":"n9aff0ceb"},{"text":"1957 anti-rightist campaign reversed the opening","icons":["alert"],"id":"nae0e8ce8"}],"id":"n911533d8"},{"text":"Great Leap and the Lushan turn","emoji":"\u26a0\ufe0f","group":"C","side":"left","date":"1958-65","note":"Vol 6 (Jinghuo, unofficial): \u5de5\u4f5c\u65b9\u6cd5\u516d\u5341\u6761 (Sixty Points on Working Methods); \u5e90\u5c71\u4f1a\u8bae (Lushan Conference); \u4e03\u5343\u4eba\u5927\u4f1a (Seven Thousand Cadres Conference)","kids":[{"text":"Communes and steel drives aim to overtake Britain fast","id":"nde1d1be8"},{"text":"Later talks admit excess: stop the 'communist wind'","note":"\u575a\u51b3\u9000\u8d54\uff0c\u5239\u4f4f\u5171\u4ea7\u98ce (firmly repay, halt the communist wind)","id":"n7b39f779"},{"text":"Lushan 1959: criticism of the Leap treated as rightist","icons":["alert"],"id":"na5012a86"},{"text":"1962 Seven Thousand Cadres: self-criticism on democratic centralism","id":"n49b0727f"},{"text":"Reading the Soviet textbook: own path to socialism","id":"n1b1cccf7"},{"text":"Split with Moscow over revisionism","note":"\u4e5d\u8bc4 (Nine Commentaries on the Soviet party)","id":"n7d23fe32"},{"text":"Historical record: the Leap ended in mass famine","icons":["alert"],"note":"Context added by this map, not the text","id":"n95bab9d0"}],"id":"na64fa720"},{"text":"Cultural Revolution and the opening to the US","emoji":"\ud83c\udf10","group":"C","side":"left","date":"1966-76","note":"Vol 7 (Jinghuo, unofficial): \u4e94\u4e00\u516d\u901a\u77e5 (May 16 Notice); \u70ae\u6253\u53f8\u4ee4\u90e8 (Bombard the Headquarters); \u4f1a\u89c1\u5c3c\u514b\u677e (Meeting with Nixon); \u4e09\u4e2a\u4e16\u754c (Three Worlds)","kids":[{"text":"May 16 Notice and 'Bombard the Headquarters' launch the movement","id":"n25dccd0c"},{"text":"Seizures of power, revolutionary committees, army support","id":"n3adcfa8e"},{"text":"Education reform: link schools to workers and peasants","id":"na7ffd45d"},{"text":"1972 Nixon talks and the Shanghai Communique","id":"na9a1cc59"},{"text":"Three Worlds theory reframes foreign policy","id":"na3542fcc"},{"text":"1981 party resolution judged the decade a grave error","icons":["alert"],"note":"Context added by this map, not the text","id":"ncc65f0dd"}],"id":"nddddebe6"}],"id":"ndc76e9f0"}}</script>
+<script id="map-data" type="application/json">{"meta":{"subtitle":"Selected Works of Mao Zedong, Vols 1-7 (Jinghuo edition), 1925-1976","aha":"One method runs through all seven volumes: investigate the concrete case, find the principal contradiction, act on it, then test the result in practice.","source":"\u6bdb\u6cfd\u4e1c\u9009\u96c6 (Selected Works) EPUB, Vols 1-5 official plus Vols 6-7 unofficial Jinghuo compilation","theme":"phoebe","showIdea":true,"sketch":"<svg class=\"sketch\" viewBox=\"0 0 620 170\" role=\"img\" aria-label=\"The method that runs through the book: investigate the concrete case, find the principal contradiction, act through the masses, test in practice, and loop back.\">\n  <g fill=\"none\" stroke=\"#1F1E3D\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n    <path d=\"M14 38 Q12 24 26 23 L120 21 Q134 22 133 36 L134 78 Q133 92 119 91 L27 93 Q13 92 14 78 Z\" fill=\"#A6D3FA\"/>\n    <path d=\"M168 37 Q167 23 181 22 L275 23 Q288 24 288 37 L287 79 Q286 92 273 92 L182 91 Q168 91 168 78 Z\" stroke=\"#433A8E\" stroke-width=\"2.4\"/>\n    <path d=\"M323 36 Q322 22 336 22 L431 21 Q444 22 444 36 L445 78 Q444 92 430 92 L337 93 Q323 92 323 79 Z\"/>\n    <path d=\"M478 36 Q478 23 492 22 L592 23 Q606 23 606 37 L605 79 Q605 92 591 92 L493 92 Q478 91 478 78 Z\" fill=\"#F5D3E6\"/>\n    <path d=\"M137 57 Q150 54 163 57 M156 51 L164 57 L156 63\"/>\n    <path d=\"M292 57 Q305 60 318 57 M311 51 L319 57 L311 63\"/>\n    <path d=\"M448 57 Q461 54 474 57 M467 51 L475 57 L467 63\"/>\n    <path d=\"M542 96 C 540 140, 330 142, 74 138 C 60 136, 70 110, 74 98\" stroke=\"#433A8E\" stroke-width=\"2.2\"/>\n    <path d=\"M67 106 L74 96 L80 107\" stroke=\"#433A8E\" stroke-width=\"2.2\"/>\n    <circle cx=\"228\" cy=\"57\" r=\"44\" stroke=\"#433A8E\" stroke-width=\"1.2\" stroke-dasharray=\"3 5\"/>\n  <\/g>\n  <g font-family=\"Caveat, 'Bradley Hand', 'Comic Sans MS', cursive\" fill=\"#1F1E3D\" text-anchor=\"middle\" font-size=\"16\">\n    <text x=\"74\" y=\"52\">Investigate<\/text><text x=\"74\" y=\"74\">the real case<\/text>\n    <text x=\"228\" y=\"52\" fill=\"#433A8E\">Find the main<\/text><text x=\"228\" y=\"74\" fill=\"#433A8E\">contradiction<\/text>\n    <text x=\"384\" y=\"52\">Act through<\/text><text x=\"384\" y=\"74\">the masses<\/text>\n    <text x=\"542\" y=\"52\">Test it<\/text><text x=\"542\" y=\"74\">in practice<\/text>\n    <text x=\"310\" y=\"162\" font-size=\"17\" fill=\"#6B6A85\">loop back - theory gets corrected by the next round of practice<\/text>\n  <\/g>\n<\/svg>"},"groups":{"A":{"name":"Winning power 1925-1949"},"B":{"name":"The method"},"C":{"name":"Ruling 1949-1976"}},"root":{"text":"Selected Works of Mao Zedong","kids":[{"text":"Who are our friends, who are our enemies","emoji":"\ud83d\udd0d","group":"A","side":"right","date":"1925-27","layout":"pyramid","note":"\u4e2d\u56fd\u793e\u4f1a\u5404\u9636\u7ea7\u7684\u5206\u6790 (Analysis of the Classes in Chinese Society); \u6e56\u5357\u519c\u6c11\u8fd0\u52a8\u8003\u5bdf\u62a5\u544a (Report on the Peasant Movement in Hunan)","kids":[{"text":"Sort society into classes before picking sides","icons":["target"],"id":"ne0d0bc41","orig":"\u4e2d\u56fd\u793e\u4f1a\u5404\u9636\u7ea7\u7684\u5206\u6790"},{"text":"Landlords and compradors: the targets","id":"nc599f569","orig":"\u5730\u4e3b\u9636\u7ea7\u548c\u4e70\u529e\u9636\u7ea7"},{"text":"Petty bourgeoisie and middle peasants: to be won over","id":"n4dd5e285","orig":"\u5c0f\u8d44\u4ea7\u9636\u7ea7"},{"text":"Poor peasants are the main force, not urban workers alone","bold":true,"id":"nea09e45d","orig":"\u519c\u6c11\u95ee\u9898\u7684\u4e25\u91cd\u6027"},{"text":"Hunan report: peasant associations take local power","note":"Field investigation of 5 counties, 1927","id":"nbbd68420","orig":"\u4e00\u5207\u6743\u529b\u5f52\u519c\u4f1a"},{"text":"Calls the movement 'very good', not 'terrible'","note":"\u7cdf\u5f97\u5f88 vs \u597d\u5f97\u5f88 (terrible vs very good)","id":"n1a425ccd","orig":"\u201c\u7cdf\u5f97\u5f88\u201d\u548c\u201c\u597d\u5f97\u5f88\u201d"}],"id":"ndf7cdbfe","orig":"\u8c01\u662f\u6211\u4eec\u7684\u654c\u4eba\uff1f\u8c01\u662f\u6211\u4eec\u7684\u670b\u53cb\uff1f"},{"text":"Red bases in the countryside","emoji":"\ud83d\udd25","group":"A","side":"right","date":"1928-34","layout":"steps","note":"\u4e95\u5188\u5c71\u7684\u6597\u4e89 (Struggle in the Jinggang Mountains); \u661f\u661f\u4e4b\u706b\uff0c\u53ef\u4ee5\u71ce\u539f (A Single Spark Can Start a Prairie Fire); \u53cd\u5bf9\u672c\u672c\u4e3b\u4e49 (Oppose Book Worship)","kids":[{"text":"Red regimes survive in the gaps between warlords","id":"nc48bf838","orig":"\u4e2d\u56fd\u7684\u7ea2\u8272\u653f\u6743\u4e3a\u4ec0\u4e48\u80fd\u591f\u5b58\u5728\uff1f"},{"text":"Base area + army + land reform + local power","icons":["link"],"id":"n565b68ef","orig":"\u519b\u4e8b\u6839\u636e\u5730\u95ee\u9898"},{"text":"Party commands the gun, not the reverse","note":"\u5173\u4e8e\u7ea0\u6b63\u515a\u5185\u7684\u9519\u8bef\u601d\u60f3 (On Correcting Mistaken Ideas in the Party)","id":"n878067c2","orig":"\u515a\u6307\u6325\u67aa"},{"text":"A single spark: small bases can spread nationwide","id":"n07adfb84","orig":"\u661f\u661f\u4e4b\u706b\uff0c\u53ef\u4ee5\u71ce\u539f"},{"text":"No investigation, no right to speak","icons":["star"],"hl":"#E3E4FD","note":"\u6ca1\u6709\u8c03\u67e5\uff0c\u6ca1\u6709\u53d1\u8a00\u6743 - from \u53cd\u5bf9\u672c\u672c\u4e3b\u4e49 (Oppose Book Worship), 1930","id":"ncdfbe2d1","orig":"\u6ca1\u6709\u8c03\u67e5\uff0c\u6ca1\u6709\u53d1\u8a00\u6743"},{"text":"Field method: small meetings, detailed rural class surveys","note":"\u8c03\u67e5\u7684\u6280\u672f (Techniques of Investigation); \u600e\u6837\u5206\u6790\u519c\u6751\u9636\u7ea7 (How to Differentiate Rural Classes)","id":"n1f259b46","orig":"\u8c03\u67e5\u7684\u6280\u672f"}],"id":"n630f7d48","orig":"\u5de5\u519c\u6b66\u88c5\u5272\u636e"},{"text":"On Practice and On Contradiction","emoji":"\ud83d\udca1","group":"B","side":"left","date":"1937","layout":"cycle","note":"\u5b9e\u8df5\u8bba (On Practice); \u77db\u76fe\u8bba (On Contradiction), both 1937 Yan'an lectures","kids":[{"text":"Knowledge starts from practice, perception first","id":"nf1ca31b4","orig":"\u611f\u6027\u8ba4\u8bc6"},{"text":"Rise from perception to concepts and theory","id":"nc551acc2","orig":"\u7406\u6027\u8ba4\u8bc6"},{"text":"Return theory to practice to test and correct it","id":"n17f5f1d4","orig":"\u5b9e\u8df5\u3001\u8ba4\u8bc6\u3001\u518d\u5b9e\u8df5\u3001\u518d\u8ba4\u8bc6"},{"text":"Every thing holds contradictions; they drive change","id":"n3a5ecd3f","orig":"\u77db\u76fe\u7684\u666e\u904d\u6027"},{"text":"Find the principal contradiction and grip it","bold":true,"id":"n4e970db9","orig":"\u4e3b\u8981\u7684\u77db\u76fe"},{"text":"Contradictions shift; the principal one changes over time","id":"nfa12497c","orig":"\u77db\u76fe\u7684\u7279\u6b8a\u6027"}],"id":"n10102a93","orig":"\u5b9e\u8df5\u8bba / \u77db\u76fe\u8bba"},{"text":"Strategy of a weaker army","emoji":"\u2694\ufe0f","group":"A","side":"left","date":"1936-38","layout":"grid","note":"\u4e2d\u56fd\u9769\u547d\u6218\u4e89\u7684\u6218\u7565\u95ee\u9898 (Problems of Strategy in China's Revolutionary War); \u6297\u65e5\u6e38\u51fb\u6218\u4e89\u7684\u6218\u7565\u95ee\u9898 (Guerrilla War); \u8bba\u6301\u4e45\u6218 (On Protracted War)","kids":[{"text":"Study the specific laws of this war, not war in general","id":"nff186854","orig":"\u6218\u4e89\u89c4\u5f8b\u662f\u53d1\u5c55\u7684"},{"text":"Active defence: retreat to lure, then counterattack","id":"n0f754508","orig":"\u79ef\u6781\u9632\u5fa1"},{"text":"Concentrate superior force to wipe out one unit at a time","id":"na0095e0c","orig":"\u96c6\u4e2d\u4f18\u52bf\u5175\u529b"},{"text":"Protracted war: three stages, defence to stalemate to counter-offensive","icons":["clock"],"id":"n216a38fc","orig":"\u6301\u4e45\u6218\u7684\u4e09\u4e2a\u9636\u6bb5"},{"text":"Neither quick victory nor national defeat","note":"\u9a73\u4ea1\u56fd\u8bba / \u901f\u80dc\u8bba (refutes the national-subjugation and quick-victory theories)","id":"n4e8d67e4","orig":"\u4ea1\u56fd\u8bba\u662f\u4e0d\u5bf9\u7684\uff0c\u901f\u80dc\u8bba\u4e5f\u662f\u4e0d\u5bf9\u7684"},{"text":"War is politics; the army and the people are the root of victory","note":"\u5175\u6c11\u662f\u80dc\u5229\u4e4b\u672c (army and people are the foundation of victory)","id":"n6ade3cf8","orig":"\u5175\u6c11\u662f\u80dc\u5229\u4e4b\u672c"},{"text":"Political power grows out of the barrel of a gun","note":"\u6218\u4e89\u548c\u6218\u7565\u95ee\u9898 (Problems of War and Strategy), 1938","id":"nbb814560","orig":"\u67aa\u6746\u5b50\u91cc\u9762\u51fa\u653f\u6743"}],"id":"nf17a8b8f","orig":"\u6218\u7565\u95ee\u9898"},{"text":"New Democracy and the Yan'an rectification","emoji":"\ud83d\udcdc","group":"A","side":"right","date":"1939-45","note":"\u65b0\u6c11\u4e3b\u4e3b\u4e49\u8bba (On New Democracy); \u6574\u987f\u515a\u7684\u4f5c\u98ce (Rectify the Party's Style of Work); \u5728\u5ef6\u5b89\u6587\u827a\u5ea7\u8c08\u4f1a\u4e0a\u7684\u8bb2\u8bdd (Talks at the Yan'an Forum on Literature and Art); \u8bba\u8054\u5408\u653f\u5e9c (On Coalition Government)","kids":[{"text":"Two-stage revolution: new democracy first, socialism later","id":"nc9d47451","orig":"\u65b0\u6c11\u4e3b\u4e3b\u4e49"},{"text":"United front with allies, while keeping party independence","icons":["link"],"id":"naba400f5","orig":"\u7edf\u4e00\u6218\u7ebf"},{"text":"Rectify style: against subjectivism, sectarianism, stereotyped writing","id":"n627139cb","orig":"\u4e3b\u89c2\u4e3b\u4e49\u3001\u5b97\u6d3e\u4e3b\u4e49\u3001\u515a\u516b\u80a1"},{"text":"Seek truth from facts","note":"\u5b9e\u4e8b\u6c42\u662f (seek truth from facts) - from \u6539\u9020\u6211\u4eec\u7684\u5b66\u4e60 (Reform Our Study), 1941","id":"nc8a69520","orig":"\u5b9e\u4e8b\u6c42\u662f"},{"text":"Art and literature should serve workers, peasants, soldiers","icons":["question"],"id":"n8520547d","orig":"\u4e3a\u5de5\u519c\u5175"},{"text":"Mass line: from the masses, to the masses","bold":true,"id":"naeb2760c","orig":"\u4ece\u7fa4\u4f17\u4e2d\u6765\uff0c\u5230\u7fa4\u4f17\u4e2d\u53bb"}],"id":"n7ea59b9f","orig":"\u65b0\u6c11\u4e3b\u4e3b\u4e49\u8bba / \u6574\u987f\u515a\u7684\u4f5c\u98ce"},{"text":"From civil war to the new state","emoji":"\ud83d\udea9","group":"A","side":"right","date":"1945-49","note":"Vol 4: \u548c\u65af\u7279\u6717\u7684\u8c08\u8bdd (Talk with Anna Louise Strong); \u8bba\u4eba\u6c11\u6c11\u4e3b\u4e13\u653f (On the People's Democratic Dictatorship); \u522b\u4e86\uff0c\u53f8\u5f92\u96f7\u767b (Farewell, Leighton Stuart)","kids":[{"text":"All reactionaries are paper tigers","note":"1946 talk with Anna Louise Strong","id":"n007c0030","orig":"\u4e00\u5207\u53cd\u52a8\u6d3e\u90fd\u662f\u7eb8\u8001\u864e"},{"text":"Fight Chiang's offensive by giving up land, keeping forces","id":"n74ad6d44","orig":"\u4ee5\u6b7c\u706d\u654c\u4eba\u6709\u751f\u529b\u91cf\u4e3a\u4e3b\u8981\u76ee\u6807"},{"text":"Ten military principles for the decisive campaigns","id":"ne635fa44","orig":"\u5341\u5927\u519b\u4e8b\u539f\u5219"},{"text":"Second plenum: shift the work from village to city","id":"n3a0ab7c0","orig":"\u7531\u57ce\u5e02\u9886\u5bfc\u4e61\u6751"},{"text":"People's democratic dictatorship defines the new state","id":"ne161679f","orig":"\u4eba\u6c11\u6c11\u4e3b\u4e13\u653f"},{"text":"Lean to one side: align with the Soviet Union","id":"n6dde3291","orig":"\u4e00\u8fb9\u5012"}],"id":"n47b027c6","orig":"\u8bba\u4eba\u6c11\u6c11\u4e3b\u4e13\u653f"},{"text":"Building a socialist state","emoji":"\ud83c\udfd7\ufe0f","group":"C","side":"left","date":"1949-57","layout":"steps","note":"Vol 5: \u8bba\u5341\u5927\u5173\u7cfb (On the Ten Major Relationships); \u5173\u4e8e\u6b63\u786e\u5904\u7406\u4eba\u6c11\u5185\u90e8\u77db\u76fe\u7684\u95ee\u9898 (On the Correct Handling of Contradictions Among the People)","kids":[{"text":"Land reform, Korean War, three-anti and five-anti campaigns","id":"n9fcd7f78","orig":"\u201c\u4e09\u53cd\u201d\u201c\u4e94\u53cd\u201d"},{"text":"Fast collectivisation of farming and private business","id":"n5ef7a3c7","orig":"\u519c\u4e1a\u5408\u4f5c\u5316"},{"text":"Ten Major Relationships: balance heavy and light, centre and local","bold":true,"id":"nba73d240","orig":"\u8bba\u5341\u5927\u5173\u7cfb"},{"text":"Two kinds of contradiction: with enemies vs among the people","id":"n644ab684","orig":"\u4e24\u7c7b\u4e0d\u540c\u6027\u8d28\u7684\u77db\u76fe"},{"text":"Hundred flowers invited open criticism","note":"\u767e\u82b1\u9f50\u653e\u3001\u767e\u5bb6\u4e89\u9e23 (let a hundred flowers bloom, a hundred schools contend)","id":"n9aff0ceb","orig":"\u767e\u82b1\u9f50\u653e\u3001\u767e\u5bb6\u4e89\u9e23"},{"text":"1957 anti-rightist campaign reversed the opening","icons":["alert"],"id":"nae0e8ce8","orig":"\u6253\u9000\u8d44\u4ea7\u9636\u7ea7\u53f3\u6d3e\u7684\u8fdb\u653b"}],"id":"n911533d8","orig":"\u4e3a\u5efa\u8bbe\u4e00\u4e2a\u4f1f\u5927\u7684\u793e\u4f1a\u4e3b\u4e49\u56fd\u5bb6\u800c\u594b\u6597"},{"text":"Great Leap and the Lushan turn","emoji":"\u26a0\ufe0f","group":"C","side":"left","date":"1958-65","note":"Vol 6 (Jinghuo, unofficial): \u5de5\u4f5c\u65b9\u6cd5\u516d\u5341\u6761 (Sixty Points on Working Methods); \u5e90\u5c71\u4f1a\u8bae (Lushan Conference); \u4e03\u5343\u4eba\u5927\u4f1a (Seven Thousand Cadres Conference)","kids":[{"text":"Communes and steel drives aim to overtake Britain fast","id":"nde1d1be8","orig":"\u8d76\u4e0a\u82f1\u56fd"},{"text":"Later talks admit excess: stop the 'communist wind'","note":"\u575a\u51b3\u9000\u8d54\uff0c\u5239\u4f4f\u5171\u4ea7\u98ce (firmly repay, halt the communist wind)","id":"n7b39f779","orig":"\u5239\u4f4f\u201c\u5171\u4ea7\u98ce\u201d"},{"text":"Lushan 1959: criticism of the Leap treated as rightist","icons":["alert"],"id":"na5012a86","orig":"\u53f3\u503e\u673a\u4f1a\u4e3b\u4e49"},{"text":"1962 Seven Thousand Cadres: self-criticism on democratic centralism","id":"n49b0727f","orig":"\u6c11\u4e3b\u96c6\u4e2d\u5236"},{"text":"Reading the Soviet textbook: own path to socialism","id":"n1b1cccf7","orig":"\u8bfb\u82cf\u8054\u300a\u653f\u6cbb\u7ecf\u6d4e\u5b66\u6559\u79d1\u4e66\u300b"},{"text":"Split with Moscow over revisionism","note":"\u4e5d\u8bc4 (Nine Commentaries on the Soviet party)","id":"n7d23fe32","orig":"\u9632\u4fee\u53cd\u4fee"},{"text":"Historical record: the Leap ended in mass famine","icons":["alert"],"note":"Context added by this map, not the text","id":"n95bab9d0"}],"id":"na64fa720","orig":"\u5e90\u5c71\u4f1a\u8bae"},{"text":"Cultural Revolution and the opening to the US","emoji":"\ud83c\udf10","group":"C","side":"left","date":"1966-76","note":"Vol 7 (Jinghuo, unofficial): \u4e94\u4e00\u516d\u901a\u77e5 (May 16 Notice); \u70ae\u6253\u53f8\u4ee4\u90e8 (Bombard the Headquarters); \u4f1a\u89c1\u5c3c\u514b\u677e (Meeting with Nixon); \u4e09\u4e2a\u4e16\u754c (Three Worlds)","kids":[{"text":"May 16 Notice and 'Bombard the Headquarters' launch the movement","id":"n25dccd0c","orig":"\u70ae\u6253\u53f8\u4ee4\u90e8"},{"text":"Seizures of power, revolutionary committees, army support","id":"n3adcfa8e","orig":"\u8bba\u593a\u6743"},{"text":"Education reform: link schools to workers and peasants","id":"na7ffd45d","orig":"\u8981\u548c\u5de5\u519c\u5175\u7ed3\u5408"},{"text":"1972 Nixon talks and the Shanghai Communique","id":"na9a1cc59","orig":"\u4f1a\u89c1\u7f8e\u56fd\u603b\u7edf\u5c3c\u514b\u677e"},{"text":"Three Worlds theory reframes foreign policy","id":"na3542fcc","orig":"\u5173\u4e8e\u5212\u5206\u4e09\u4e2a\u4e16\u754c"},{"text":"1981 party resolution judged the decade a grave error","icons":["alert"],"note":"Context added by this map, not the text","id":"ncc65f0dd"}],"id":"nddddebe6","orig":"\u65e0\u4ea7\u9636\u7ea7\u6587\u5316\u5927\u9769\u547d"}],"id":"ndc76e9f0","orig":"\u6bdb\u6cfd\u4e1c\u9009\u96c6"}}</script>
 <script>
 "use strict";
 const PRISTINE = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
 const NS = "http://www.w3.org/2000/svg";
 let DATA = JSON.parse(document.getElementById("map-data").textContent);
-/* art is large and never edited here: keep it out of DATA so undo snapshots stay small */
-const ART = DATA.art || {}; delete DATA.art;
+/* Illustrated view and canvas positions were removed 2026-12-19: drop their data from older files */
+["art", "styles", "packs"].forEach(k => delete DATA[k]); if (DATA.meta) delete DATA.meta.cardStyle;
 
 /* ---------- themes (light only) ---------- */
 const THEMES = {
@@ -251,7 +232,7 @@ const LAYOUTS = ["list", "steps", "grid", "cycle", "pyramid"];
 
 /* ---------- state ---------- */
 let view = "mind", selId = null, editing = null, dirty = false, searchQ = "", matchIdx = -1;
-const cam = { mind:{tx:0, ty:0, k:1, fitted:false}, canvas:{tx:0, ty:0, k:1, fitted:false} };
+const cam = { mind:{tx:0, ty:0, k:1, fitted:false} };
 const undoStack = [], redoStack = [];
 let LAYOUT = new Map();
 
@@ -297,17 +278,28 @@ function wrap(text, st, maxW) {
   const out = [];
   String(text || " ").split("\n").forEach(par => {
     const words = par.split(" "); let line = "";
-    words.forEach(w => { const t = line ? line + " " + w : w; if (mctx.measureText(t).width > maxW && line) { out.push(line); line = w; } else line = t; });
+    words.forEach(w => {
+      const t = line ? line + " " + w : w;
+      if (mctx.measureText(t).width <= maxW) { line = t; return; }
+      if (line) { out.push(line); line = ""; }
+      /* a single run wider than maxW (CJK has no spaces): break it by character */
+      [...w].forEach(ch => { if (mctx.measureText(line + ch).width > maxW && line) { out.push(line); line = ch; } else line += ch; });
+    });
     out.push(line || " ");
   });
   return { lines:out, w:Math.max(...out.map(l => mctx.measureText(l).width)) };
 }
+const CJK = "'PingFang SC', 'Hiragino Sans GB', 'Noto Sans SC', 'Microsoft YaHei', sans-serif";
+function origStyle(st) { return { fam:"Inter, " + CJK, size:st.size - 2, weight:400, lh:st.lh - 3 }; }
 function measure(n, depth, boxed) {
   const st = styleFor(depth); const label = (n.emoji ? n.emoji + " " : "") + (n.text || "");
+  if (n.bold && depth >= 2) st.weight = 600; /* drawNode paints bold at 600; measure at the same weight or the note icon lands on the text */
   const wr = wrap(label, st, st.max);
   const iw = n.icons.length * 20, nw = n.note ? 20 : 0;
   const px = boxed && depth >= 2 ? 12 : st.px, py = boxed && depth >= 2 ? 8 : st.py;
-  return { st, lines:wr.lines, w:Math.ceil(wr.w + iw + nw + 2 * px), h:wr.lines.length * st.lh + 2 * py, iw, px, py };
+  let ol = [], ow = 0, ost = null;
+  if (n.orig) { ost = origStyle(st); const ow2 = wrap(n.orig, ost, st.max); ol = ow2.lines; ow = ow2.w; }
+  return { st, lines:wr.lines, ost, olines:ol, w:Math.ceil(Math.max(wr.w + iw + nw, ow + iw) + 2 * px), h:wr.lines.length * st.lh + ol.length * (ost ? ost.lh : 0) + 2 * py, iw, px, py };
 }
 
 /* ---------- mind map layout ---------- */
@@ -344,7 +336,7 @@ function layoutMind() {
 }
 function anchorY(n, m, boxed) { return boxed ? m.h / 2 : m.h - 1; }
 
-/* ---------- svg node drawing (shared by mind map and canvas) ---------- */
+/* ---------- svg node drawing ---------- */
 function drawIcons(g, n, x, cy) {
   n.icons.forEach((ic, i) => {
     const gx = x + i * 20;
@@ -358,12 +350,11 @@ function drawIcons(g, n, x, cy) {
   });
 }
 function drawNode(n, m, mode) {
-  const d = m.d, br = branchOf(n.id), boxed = mode === "canvas" || d < 2 || !!n.hl;
-  const g = el("g", { class:"node", "data-id":n.id, transform:"translate(" + m.x + "," + m.y + ")", style:"cursor:" + (mode === "canvas" ? "move" : "pointer") }, vp);
+  const d = m.d, br = branchOf(n.id), boxed = d < 2 || !!n.hl;
+  const g = el("g", { class:"node", "data-id":n.id, transform:"translate(" + m.x + "," + m.y + ")", style:"cursor:pointer" }, vp);
   let fill = T.paper, stroke = "none", txt = T.ink;
   if (d === 0) { fill = T.main; txt = "#FFFFFF"; }
   else if (d === 1) { fill = br.fill; stroke = br.line; }
-  else if (mode === "canvas") { fill = T.paper; stroke = br.line; }
   if (n.hl) fill = n.hl;
   if (boxed) el("rect", { width:m.w, height:m.h, rx:d === 0 ? 14 : 10, fill, stroke, "stroke-width":d === 1 ? 1.5 : 1.2 }, g);
   else el("line", { x1:0, x2:m.w, y1:m.h - 1, y2:m.h - 1, stroke:br.line, "stroke-width":1.5, "stroke-linecap":"round", opacity:0.6 }, g);
@@ -373,6 +364,10 @@ function drawNode(n, m, mode) {
   drawIcons(g, n, px, py + m.st.lh / 2);
   const t = el("text", { "font-family":m.st.fam, "font-size":m.st.size, "font-weight":(n.bold || d < 2) ? 600 : m.st.weight, fill:txt }, g);
   m.lines.forEach((ln, i) => { const s = el("tspan", { x:px + m.iw, y:py + (i + 1) * m.st.lh - m.st.lh * 0.28 }, t); s.textContent = ln; });
+  if (m.olines.length) {
+    const base = py + m.lines.length * m.st.lh, ot = el("text", { class:"orig-svg", "font-family":m.ost.fam, "font-size":m.ost.size, fill:d === 0 ? "#FFFFFF" : T.muted }, g);
+    m.olines.forEach((ln, i) => { const s = el("tspan", { x:px + m.iw, y:base + (i + 1) * m.ost.lh - m.ost.lh * 0.28 }, ot); s.textContent = ln; });
+  }
   if (n.note) {
     const ng = el("g", { transform:"translate(" + (m.w - px - 16) + "," + (py + m.st.lh / 2 - 8) + ") scale(0.6667)" }, g);
     el("path", { d:NOTE_PATH, fill:"none", stroke:d === 0 ? "#FFFFFF" : T.muted, "stroke-width":2, "stroke-linejoin":"round" }, ng);
@@ -407,36 +402,6 @@ function renderMind() {
     });
   });
   walk(R(), n => { const m = LAYOUT.get(n.id); if (m) drawNode(n, m, "mind"); });
-  applyCam();
-}
-
-/* ---------- canvas view (free positions) ---------- */
-function layoutCanvas() {
-  const base = layoutMind(), L = new Map();
-  walk(R(), (n, d) => {
-    if (!base.has(n.id)) return;
-    const m = measure(n, d, true); m.d = d;
-    const b = base.get(n.id);
-    m.x = n.cx != null ? n.cx : Math.round(b.x * 1.15); m.y = n.cy != null ? n.cy : Math.round(b.y * 1.35);
-    L.set(n.id, m);
-  });
-  return L;
-}
-function renderCanvas() {
-  vp.innerHTML = ""; LAYOUT = layoutCanvas();
-  const defs = el("defs", {}, vp), mk = el("marker", { id:"arr", viewBox:"0 0 10 10", refX:9, refY:5, markerWidth:7, markerHeight:7, orient:"auto-start-reverse" }, defs);
-  el("path", { d:"M0 0L10 5L0 10z", fill:T.muted }, mk);
-  walk(R(), n => {
-    const m = LAYOUT.get(n.id); if (!m) return;
-    visKids(n).forEach(k => {
-      const km = LAYOUT.get(k.id); if (!km) return;
-      const pc = m.x + m.w / 2, kc = km.x + km.w / 2, right = kc >= pc;
-      const x1 = right ? m.x + m.w : m.x, y1 = m.y + m.h / 2, x2 = right ? km.x - 2 : km.x + km.w + 2, y2 = km.y + km.h / 2;
-      const mx = (x1 + x2) / 2;
-      el("path", { d:"M" + x1 + " " + y1 + " C" + mx + " " + y1 + " " + mx + " " + y2 + " " + x2 + " " + y2, fill:"none", stroke:T.muted, "stroke-width":1.4, opacity:0.7, "marker-end":"url(#arr)" }, vp);
-    });
-  });
-  walk(R(), n => { const m = LAYOUT.get(n.id); if (m) drawNode(n, m, "canvas"); });
   applyCam();
 }
 
@@ -479,7 +444,6 @@ board.addEventListener("pointerdown", e => {
   const node = e.target.closest(".node"); const c = cam[view];
   if (node) {
     const id = node.dataset.id; select(id);
-    if (view === "canvas") { const m = LAYOUT.get(id); drag = { type:"node", id, sx:e.clientX, sy:e.clientY, ox:m.x, oy:m.y, moved:false }; try { board.setPointerCapture(e.pointerId); } catch (_) {} }
     return;
   }
   drag = { type:"pan", sx:e.clientX, sy:e.clientY, tx:c.tx, ty:c.ty, moved:false }; board.classList.add("panning"); try { board.setPointerCapture(e.pointerId); } catch (_) {}
@@ -488,10 +452,6 @@ board.addEventListener("pointermove", e => {
   if (!drag) return; const c = cam[view], dx = e.clientX - drag.sx, dy = e.clientY - drag.sy;
   if (Math.abs(dx) + Math.abs(dy) > 3) drag.moved = true;
   if (drag.type === "pan") { c.tx = drag.tx + dx; c.ty = drag.ty + dy; applyCam(); }
-  else if (drag.moved) {
-    if (!drag.pushed) { undoStack.push(snapshot()); redoStack.length = 0; drag.pushed = true; dirty = true; }
-    const f = find(drag.id).n; f.cx = Math.round(drag.ox + dx / c.k); f.cy = Math.round(drag.oy + dy / c.k); renderCanvas();
-  }
 });
 board.addEventListener("pointerup", e => {
   if (drag && drag.type === "pan" && !drag.moved) select(null);
@@ -501,7 +461,7 @@ board.addEventListener("dblclick", e => { const hit = document.elementFromPoint(
 
 /* ---------- inline editor for svg views ---------- */
 function startEdit(id) {
-  if (view !== "mind" && view !== "canvas") { const s = htmlView.querySelector('[data-id="' + id + '"] .it, .it[data-id="' + id + '"]'); if (s) htmlEdit(s, id); return; }
+  if (view !== "mind") { const s = htmlView.querySelector('[data-id="' + id + '"] .it, .it[data-id="' + id + '"]'); if (s) htmlEdit(s, id); return; }
   const g = vp.querySelector('.node[data-id="' + id + '"]'); if (!g) return;
   const f = find(id), m = LAYOUT.get(id), c = cam[view], sr = $("stage").getBoundingClientRect(), gr = g.getBoundingClientRect();
   const ta = document.createElement("textarea"); ta.className = "editor"; ta.value = f.n.text || "";
@@ -562,7 +522,7 @@ function removeNode(id) {
 }
 function setProp(id, k, v) { mutate(() => { const f = find(id); if (v == null || v === "") delete f.n[k]; else f.n[k] = v; }); }
 function toggleIcon(id, ic) { mutate(() => { const n = find(id).n; const i = n.icons.indexOf(ic); if (i >= 0) n.icons.splice(i, 1); else { if (ic[0] === "p") n.icons = n.icons.filter(x => x[0] !== "p" || x.length !== 2); n.icons.push(ic); } }); }
-function foldAll(v) { mutate(() => walk(R(), (n, d) => { if (d >= 1 && n.kids.length) n.collapsed = v; })); cam.mind.fitted = false; cam.canvas.fitted = false; render(); }
+function foldAll(v) { mutate(() => walk(R(), (n, d) => { if (d >= 1 && n.kids.length) n.collapsed = v; })); cam.mind.fitted = false; render(); }
 
 /* ---------- selection and navigation ---------- */
 function select(id) { if (id === selId && id) { if (cam[view]) centerOn(id); return; } selId = id; render(); if (id && cam[view]) centerOn(id); }
@@ -581,7 +541,7 @@ function navigate(key) {
 }
 
 /* ---------- search ---------- */
-function isMatch(n) { return searchQ && ((n.text || "").toLowerCase().includes(searchQ) || (n.note || "").toLowerCase().includes(searchQ)); }
+function isMatch(n) { return searchQ && ((n.text || "").toLowerCase().includes(searchQ) || (n.note || "").toLowerCase().includes(searchQ) || (n.orig || "").toLowerCase().includes(searchQ)); }
 function matches() { const out = []; walk(R(), n => { if (isMatch(n)) out.push(n.id); }); return out; }
 function nextMatch() {
   const ms = matches(); if (!ms.length) { toast("No match"); return; }
@@ -604,6 +564,7 @@ function label(n, parent, cls) {
   if (isMatch(n)) s.classList.add("match");
   if (n.hl) { s.style.background = n.hl; s.style.padding = "1px 5px"; }
   if (n.note) h("span", "note-tag", wrapEl, "note");
+  if (n.orig) h("span", "orig", wrapEl, n.orig);
   if (selId === n.id) s.classList.add("sel-ring");
   return s;
 }
@@ -664,6 +625,7 @@ function renderOutline() {
     const tx = h("div", "tx", r, n.text); tx.contentEditable = "true"; tx.dataset.id = n.id; tx.spellcheck = false;
     if (n.hl) tx.style.background = n.hl; if (isMatch(n)) tx.classList.add("match");
     if (n.note) h("span", "note-tag", r, "note");
+    if (n.orig) h("span", "orig", r, n.orig);
     tx.addEventListener("focus", () => { if (selId !== n.id) { selId = n.id; renderPanel(); } });
     tx.addEventListener("blur", () => { const v = tx.textContent.trim(); if (v && v !== find(n.id).n.text) mutate(() => { find(n.id).n.text = v; }, true); });
     tx.addEventListener("keydown", e => outlineKey(e, n.id, tx));
@@ -697,52 +659,6 @@ function outlineKey(e, id, tx) {
 /* html view clicks */
 htmlView.addEventListener("click", e => { const s = e.target.closest(".it"); if (s && s.getAttribute("contenteditable") !== "true" && s.dataset.id !== selId) { selId = s.dataset.id; render(); } });
 htmlView.addEventListener("dblclick", e => { const s = e.target.closest(".it"); if (s) htmlEdit(htmlView.querySelector('.it[data-id="' + s.dataset.id + '"]'), s.dataset.id); });
-
-/* ---------- illustrated cards (art from baoyu + Codex, text live) ---------- */
-let showGallery = false;
-function artFor(style, id) { return (ART[style] || {})[id]; }
-function styleList() { return DATA.styles || []; }
-function currentStyle() { const ss = styleList(); const m = DATA.meta || {}; return ss.find(s => s.id === m.cardStyle) ? m.cardStyle : (ss[0] || {}).id; }
-function illusNodes() { const ids = new Set(); Object.values(ART).forEach(o => Object.keys(o).forEach(k => ids.add(k))); const out = []; walk(R(), n => { if (ids.has(n.id)) out.push(n); }); return out; }
-function pickStyle(id) { DATA.meta = DATA.meta || {}; if (DATA.meta.cardStyle === id) return; mutate(() => { DATA.meta.cardStyle = id; }); }
-function thumbOf(style) { const o = ART[style] || {}; const k = Object.keys(o)[0]; return k ? o[k].src : ""; }
-function renderIllus() {
-  htmlView.innerHTML = "";
-  const ss = styleList(), cur = currentStyle();
-  if (!ss.length) { h("p", "empty", htmlView, "No illustrated styles in this file yet. Ask Claude to draw cards with doc-visual-studio."); return; }
-  const bar = h("div", "ill-bar", htmlView);
-  const top = h("div", "ill-row", bar);
-  const gb = h("button", showGallery ? "on" : "", top, showGallery ? "Hide style gallery" : "Browse all styles"); gb.onclick = () => { showGallery = !showGallery; render(); };
-  h("span", "hint", top, ss.length + " styles - pick one, every card redraws in it");
-  const packs = {}; ss.forEach(s => (packs[s.pack] = packs[s.pack] || []).push(s));
-  Object.entries(packs).forEach(([pk, list]) => {
-    const row = h("div", "ill-row", bar); h("span", "pk", row, (DATA.packs || {})[pk] || pk);
-    list.forEach(s => { const c = h("button", "chip" + (s.id === cur ? " on" : ""), row); const t = thumbOf(s.id); if (t) { const im = h("img", null, c); im.src = t; im.alt = ""; } h("span", null, c, s.name); c.onclick = () => pickStyle(s.id); });
-  });
-  if (showGallery) {
-    const g = h("div", "gal", htmlView);
-    ss.forEach(s => {
-      const box = h("div", "gs" + (s.id === cur ? " on" : ""), g); box.onclick = () => { showGallery = false; pickStyle(s.id); render(); };
-      const im = h("div", "im", box); Object.values(ART[s.id] || {}).slice(0, 2).forEach(a => { const i = h("img", null, im); i.src = a.src; i.alt = ""; });
-      h("div", "nm", box, s.name); h("div", "src", box, s.source || "");
-    });
-  }
-  const wrapC = h("div", "icards", htmlView), sty = ss.find(s => s.id === cur);
-  illusNodes().forEach(n => {
-    const card = h("div", "icard", wrapC), art = h("div", "art", card), a = artFor(cur, n.id);
-    if (a) {
-      const im = h("img", null, art); im.src = a.src; im.alt = n.text + " - " + sty.name;
-      if (a.grid) { const [rows, cols] = a.grid; let k = 0; for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) { if (k >= n.kids.length) break; const b = h("div", "bdg", art, String(++k)); b.style.left = "calc(" + (c * 100 / cols) + "% + 2.2%)"; b.style.top = "calc(" + (r * 100 / rows) + "% + " + (rows === 1 ? 10 : 3) + "%)"; } }
-    } else {
-      const m = h("div", "miss", art); h("div", null, m, "Not drawn in " + sty.name + " yet.");
-      h("div", null, m, "Ask Claude: draw '" + n.text + "' in " + sty.name + ".");
-      const others = ss.filter(s => artFor(s.id, n.id)); if (others.length) { const r = h("div", "ill-row", m); others.slice(0, 4).forEach(s => { const c = h("button", "chip", r, s.name); c.onclick = () => pickStyle(s.id); }); }
-    }
-    const tx = h("div", "tx", card), tt = h("div", "tt", tx); label(n, tt);
-    const ol = h("ol", null, tx); n.kids.forEach(k => { const li = h("li", null, ol); label(k, li); });
-    h("div", "cap", tx, sty.name + " - art drawn without words by baoyu-image-gen; text is live and editable.");
-  });
-}
 
 /* ---------- format panel ---------- */
 function renderPanel() {
@@ -789,6 +705,10 @@ function renderPanel() {
     dt.onchange = () => setProp(n.id, "date", dt.value.trim() || null);
   }
 
+  h("h3", null, panel, "Original text");
+  const oi = h("input", null, panel); oi.type = "text"; oi.value = n.orig || ""; oi.placeholder = "Term or phrase in the book's own language"; oi.style.width = "100%";
+  oi.onchange = () => setProp(n.id, "orig", oi.value.trim() || null); oi.addEventListener("keydown", e => e.stopPropagation());
+
   h("h3", null, panel, "Note");
   const ta = h("textarea", null, panel); ta.value = n.note || ""; ta.placeholder = "Add a note, quote or page number";
   ta.onchange = () => setProp(n.id, "note", ta.value.trim() || null);
@@ -831,10 +751,10 @@ themeSel.onchange = () => { mutate(() => { DATA.meta = DATA.meta || {}; DATA.met
 /* ---------- render dispatcher ---------- */
 function render() {
   renderHeader();
-  const svgView = view === "mind" || view === "canvas";
+  const svgView = view === "mind";
   board.style.display = svgView ? "block" : "none"; $("zoomctl").style.display = svgView ? "flex" : "none"; htmlView.hidden = svgView;
-  if (view === "mind") renderMind(); else if (view === "canvas") renderCanvas();
-  else if (view === "cards") renderCards(); else if (view === "illus") renderIllus(); else if (view === "timeline") renderTimeline(); else renderOutline();
+  if (view === "mind") renderMind();
+  else if (view === "cards") renderCards(); else if (view === "timeline") renderTimeline(); else renderOutline();
   renderPanel();
   $("undo").disabled = false; $("redo").disabled = false;
 }
@@ -848,7 +768,7 @@ $("zIn").onclick = () => zoomAt(1.2); $("zOut").onclick = () => zoomAt(1 / 1.2);
 $("undo").onclick = undo; $("redo").onclick = redo;
 $("foldAll").onclick = () => foldAll(true); $("unfoldAll").onclick = () => foldAll(false);
 $("helpBtn").onclick = () => $("help").classList.toggle("hide");
-$("ideaBtn").onclick = () => { DATA.meta = DATA.meta || {}; DATA.meta.showIdea = DATA.meta.showIdea === false; dirty = true; render(); setTimeout(() => { cam.mind.fitted = cam.canvas.fitted = false; render(); }, 0); };
+$("ideaBtn").onclick = () => { DATA.meta = DATA.meta || {}; DATA.meta.showIdea = DATA.meta.showIdea === false; dirty = true; render(); setTimeout(() => { cam.mind.fitted = false; render(); }, 0); };
 $("search").addEventListener("input", e => { searchQ = e.target.value.trim().toLowerCase(); matchIdx = -1; render(); });
 $("search").addEventListener("keydown", e => { e.stopPropagation(); if (e.key === "Enter") { e.preventDefault(); nextMatch(); } if (e.key === "Escape") { e.target.value = ""; searchQ = ""; render(); e.target.blur(); } });
 $("save").onclick = saveHtml;
@@ -859,7 +779,7 @@ function toAsciiJson(obj) {
 }
 function saveHtml() {
   if (editing) commitEdit();
-  const json = toAsciiJson(Object.assign({}, DATA, { art:ART }));
+  const json = toAsciiJson(DATA);
   const re = /(<script id="map-data" type="application\/json">)([\s\S]*?)(<\/script>)/;
   const out = PRISTINE.replace(re, (all, a, b, c) => a + json + c).replace(/[^\x00-\x7f]/gu, ch => "&#" + ch.codePointAt(0) + ";");
   const blob = new Blob([out], { type:"text/html" });
@@ -898,7 +818,7 @@ window.addEventListener("resize", () => { if (cam[view]) applyCam(); });
 
 /* ---------- boot ---------- */
 applyTheme(); render();
-if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { cam.mind.fitted = cam.canvas.fitted = false; render(); });
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { cam.mind.fitted = false; render(); });
 </script>
 </body>
 </html>

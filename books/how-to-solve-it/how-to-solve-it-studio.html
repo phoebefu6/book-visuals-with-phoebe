@@ -20,6 +20,9 @@ button.primary { background:var(--main); border-color:var(--main); color:#FFFFFF
 button.primary:hover { filter:brightness(1.12); }
 button.ic { padding:5px 8px; min-width:32px; }
 select, input[type=text], input[type=search] { border:1px solid var(--hair); border-radius:10px; padding:5px 8px; background:var(--paper); }
+.home { flex:0 0 auto; font:600 13px var(--body); color:var(--main); text-decoration:none; border:1.5px solid var(--main); border-radius:999px; padding:5px 12px; margin-right:6px; }
+.home:hover { background:var(--tint); }
+.home[hidden] { display:none; }
 .top { display:flex; align-items:center; gap:6px; padding:8px 12px; border-bottom:1px solid var(--hair); flex-wrap:nowrap; white-space:nowrap; }
 .top > * { flex:none; }
 .top .grow { flex:1 1 0; min-width:0; }
@@ -120,38 +123,17 @@ select, input[type=text], input[type=search] { border:1px solid var(--hair); bor
 .ol .d0 > .r .tx { font:600 18px var(--head); color:var(--main); }
 .badge-ic { display:inline-flex; vertical-align:-3px; margin-right:3px; }
 .note-tag { color:var(--muted); font-size:11px; margin-left:6px; }
-/* illustrated cards */
-.ill-bar { display:flex; flex-direction:column; gap:10px; margin-bottom:18px; }
-.ill-row { display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
-.ill-row .pk { font:600 12px var(--head); color:var(--muted); min-width:130px; }
-.chip { display:inline-flex; gap:8px; align-items:center; border:1px solid var(--hair); border-radius:12px; padding:4px 10px 4px 4px; background:var(--paper); cursor:pointer; font-size:13px; }
-.chip img { width:44px; height:33px; object-fit:cover; border-radius:8px; display:block; background:var(--mist); }
-.chip.on { border-color:var(--main); box-shadow:0 0 0 1px var(--main); color:var(--main); font-weight:500; }
-.icards { display:grid; grid-template-columns:repeat(auto-fill, minmax(460px, 1fr)); gap:22px; align-items:start; }
-.icard { border:1px solid var(--hair); border-radius:12px; overflow:hidden; background:var(--paper); }
-.icard .art { position:relative; aspect-ratio:4/3; background:var(--mist); }
-.icard .art img { width:100%; height:100%; object-fit:cover; display:block; }
-.icard .bdg { position:absolute; width:30px; height:30px; border-radius:50%; background:var(--paper); color:var(--ink); border:2px solid var(--ink); font:600 13px var(--head); display:flex; align-items:center; justify-content:center; box-shadow:0 1px 3px rgba(31,30,61,.25); }
-.icard .miss { position:absolute; inset:14px; border:2px dashed var(--hair); border-radius:12px; display:flex; flex-direction:column; gap:8px; align-items:center; justify-content:center; text-align:center; color:var(--muted); padding:18px; }
-.icard .tx { padding:14px 16px 16px; }
-.icard .tt { font:600 17px/1.3 var(--head); margin-bottom:8px; }
-.icard ol { margin:0; padding-left:22px; display:flex; flex-direction:column; gap:5px; }
-.icard .cap { color:var(--muted); font-size:11.5px; margin-top:10px; }
-.gal { display:grid; grid-template-columns:repeat(auto-fill, minmax(300px, 1fr)); gap:14px; margin-bottom:22px; }
-.gal .gs { border:1px solid var(--hair); border-radius:12px; padding:10px; cursor:pointer; background:var(--paper); }
-.gal .gs.on { border-color:var(--main); box-shadow:0 0 0 1px var(--main); }
-.gal .gs .im { display:grid; grid-template-columns:1fr 1fr; gap:6px; }
-.gal .gs img { width:100%; aspect-ratio:4/3; object-fit:cover; border-radius:8px; display:block; background:var(--mist); }
-.gal .gs .nm { font:600 13px var(--head); margin-top:8px; }
-.gal .gs .src { color:var(--muted); font-size:11px; }
+.orig { display:block; color:var(--muted); font-size:0.88em; font-family:var(--body), 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans SC', 'Microsoft YaHei', sans-serif; margin-top:1px; }
+.ol .r .orig { display:inline; margin-left:10px; }
 @media print { .top, .panel, .zoomctl { display:none; } body { overflow:visible; } }
 </style>
 </head>
 <body>
 <div class="top">
+  <a class="home" id="homeLink" href="../../index.html" title="Back to all books">&larr; Home</a>
   <div class="doc-title" id="docTitle"></div>
   <div class="seg" id="views">
-    <button data-v="mind" class="on">Mind map</button><button data-v="cards">Cards</button><button data-v="illus">Illustrated</button><button data-v="canvas">Canvas</button><button data-v="timeline">Timeline</button><button data-v="outline">Outline</button>
+    <button data-v="mind" class="on">Mind map</button><button data-v="cards">Cards</button><button data-v="timeline">Timeline</button><button data-v="outline">Outline</button>
   </div>
   <div class="grow"></div>
   <button class="ic" id="undo" title="Undo (Cmd/Ctrl+Z)">&#8630;</button>
@@ -189,7 +171,6 @@ select, input[type=text], input[type=search] { border:1px solid var(--hair); bor
         <tr><td>Arrow keys</td><td>Move between topics</td></tr>
         <tr><td>Drag background</td><td>Pan</td></tr>
         <tr><td>Cmd/Ctrl + wheel, pinch</td><td>Zoom</td></tr>
-        <tr><td>Canvas view</td><td>Drag topics anywhere</td></tr>
         <tr><td>Cmd/Ctrl+Z</td><td>Undo (Shift for redo)</td></tr>
         <tr><td>Cmd/Ctrl+S</td><td>Save as new HTML</td></tr>
         <tr><td>Outline view</td><td>Enter, Tab, Shift+Tab to restructure</td></tr>
@@ -199,14 +180,14 @@ select, input[type=text], input[type=search] { border:1px solid var(--hair); bor
   </div>
   <aside class="panel" id="panel"></aside>
 </div>
-<script id="map-data" type="application/json">{"meta":{"subtitle":"A New Aspect of Mathematical Method - George Polya (1945, 2nd ed. 1957)","aha":"The plan almost always comes from a problem you have already solved: look at the unknown and find one with the same unknown.","source":"How to Solve It (EPUB), Parts I-IV, 67-article Dictionary of Heuristic","theme":"phoebe","sketch":"<svg class=\"sketch\" viewBox=\"0 0 640 190\" role=\"img\" aria-label=\"How Polya's method works: understand the problem, devise a plan, carry it out, look back. Looking back fills a store of solved problems, and that store is where the next plan comes from. When stuck on the plan, detour through a related problem.\">\n  <g fill=\"none\" stroke=\"#1F1E3D\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n    <path d=\"M14 64 Q12 50 26 49 L122 47 Q136 48 135 62 L136 102 Q135 116 121 115 L27 117 Q13 116 14 102 Z\"/>\n    <path d=\"M172 63 Q171 49 185 48 L281 49 Q294 50 294 63 L293 103 Q292 116 279 116 L186 115 Q172 115 172 102 Z\" fill=\"#E3E4FD\" stroke=\"#433A8E\" stroke-width=\"2.4\"/>\n    <path d=\"M331 62 Q330 48 344 48 L440 47 Q453 48 453 62 L454 102 Q453 116 439 116 L345 117 Q331 116 331 103 Z\"/>\n    <path d=\"M490 62 Q490 49 504 48 L612 49 Q626 49 626 63 L625 103 Q625 116 611 116 L505 116 Q490 115 490 102 Z\" fill=\"#A6D3FA\"/>\n    <path d=\"M139 83 Q152 80 167 83 M160 77 L168 83 L160 89\"/>\n    <path d=\"M298 83 Q311 86 326 83 M319 77 L327 83 L319 89\"/>\n    <path d=\"M457 83 Q470 80 485 83 M478 77 L486 83 L478 89\"/>\n    <path d=\"M300 150 Q298 138 312 137 L438 136 Q452 137 451 150 L452 172 Q451 184 437 184 L313 185 Q299 184 300 171 Z\" stroke=\"#6B6A85\" stroke-dasharray=\"5 4\"/>\n    <path d=\"M556 120 C 560 150, 520 162, 456 162 M464 156 L455 162 L464 168\" stroke=\"#1F1E3D\"/>\n    <path d=\"M300 160 C 250 160, 232 146, 232 122 M226 130 L232 120 L238 130\" stroke=\"#433A8E\" stroke-width=\"2.4\"/>\n    <path d=\"M196 46 C 190 22, 282 20, 276 44 M270 37 L276 45 L282 37\" stroke=\"#433A8E\" stroke-dasharray=\"4 4\"/>\n  <\/g>\n  <g font-family=\"Caveat, 'Bradley Hand', 'Comic Sans MS', cursive\" fill=\"#1F1E3D\" text-anchor=\"middle\" font-size=\"16\">\n    <text x=\"75\" y=\"76\">1 Understand<\/text><text x=\"75\" y=\"100\">the problem<\/text>\n    <text x=\"233\" y=\"76\" fill=\"#433A8E\">2 Devise<\/text><text x=\"233\" y=\"100\" fill=\"#433A8E\">a plan<\/text>\n    <text x=\"392\" y=\"76\">3 Carry out<\/text><text x=\"392\" y=\"100\">check each step<\/text>\n    <text x=\"558\" y=\"76\">4 Look back<\/text><text x=\"558\" y=\"100\">check, reuse<\/text>\n    <text x=\"376\" y=\"155\">problems you have<\/text><text x=\"376\" y=\"178\">solved before<\/text>\n    <text x=\"232\" y=\"16\" font-size=\"15\" fill=\"#433A8E\">stuck? solve a related problem first<\/text>\n    <text x=\"160\" y=\"178\" font-size=\"15\" fill=\"#433A8E\">look at the unknown<\/text>\n    <text x=\"575\" y=\"180\" font-size=\"15\" fill=\"#6B6A85\">fills the store<\/text>\n  <\/g>\n<\/svg>"},"groups":{"A":{"name":"The four phases"},"B":{"name":"The toolbox"},"C":{"name":"Coaching and attitude"}},"root":{"text":"How to Solve It","kids":[{"text":"Understand the problem","emoji":"\ud83d\udd0d","group":"A","side":"right","date":"Phase 1","layout":"steps","kids":[{"text":"Name the unknown, the data, the condition","icons":["target"],"note":"Problem to prove: name the hypothesis and the conclusion instead.","id":"ne0d0bc41"},{"text":"Ask if the condition can be met at all","note":"Sufficient, insufficient, redundant or contradictory?","id":"nc599f569"},{"text":"Draw a figure, pick good notation","id":"n4dd5e285"},{"text":"Split the condition into parts, write each down","id":"nea09e45d"},{"text":"You must want the solution before you seek it","icons":["heart"],"id":"nbbd68420"}],"id":"ndf7cdbfe"},{"text":"Devise a plan","emoji":"\ud83d\udca1","group":"A","side":"right","date":"Phase 2","layout":"steps","kids":[{"text":"Have you seen it before? Know a related problem?","id":"nc48bf838"},{"text":"Look at the unknown; reuse a solved plan","icons":["star"],"hl":"#E3E4FD","note":"Find a familiar problem having the same or a similar unknown.","id":"n565b68ef"},{"text":"Use its result, its method, or add an auxiliary element","id":"n878067c2"},{"text":"Restate the problem; go back to definitions","id":"n07adfb84"},{"text":"Still stuck: solve a related problem first","note":"More general, more special, analogous, or just a part of it.","id":"ncdfbe2d1"},{"text":"Check: did you use all the data and the whole condition?","icons":["check"],"id":"n1f259b46"}],"id":"n630f7d48"},{"text":"Carry out the plan","emoji":"\ud83d\udee0\ufe0f","group":"A","side":"right","date":"Phase 3","layout":"steps","kids":[{"text":"Check every step as you go","id":"nf1ca31b4"},{"text":"See it is correct, then prove it is correct","id":"nc551acc2"},{"text":"Check the big steps before the small ones","id":"n17f5f1d4"},{"text":"Plausible while planning, strict while executing","icons":["alert"],"id":"n3a5ecd3f"}],"id":"n10102a93"},{"text":"Look back","emoji":"\ud83d\udd01","group":"A","side":"right","date":"Phase 4","layout":"cycle","kids":[{"text":"Check the result and the argument","id":"nff186854"},{"text":"Derive it differently; see it at a glance","id":"n0f754508"},{"text":"Test: symmetry, special cases, dimension","id":"na0095e0c"},{"text":"Reuse the result or the method elsewhere","note":"A method is a device you use twice.","id":"n216a38fc"},{"text":"No problem is ever completely exhausted","icons":["bulb"],"id":"n4e8d67e4"}],"id":"nf17a8b8f"},{"text":"Plan-finding moves","emoji":"\ud83e\uddf0","group":"B","side":"left","date":"Dictionary","layout":"grid","kids":[{"text":"Auxiliary problem: go around the obstacle","id":"nc9d47451"},{"text":"Generalize, specialize, or find an analogy","id":"naba400f5"},{"text":"Keep part of the condition, see how the unknown varies","id":"n627139cb"},{"text":"Decompose and recombine into a nearer problem","id":"nc8a69520"},{"text":"Working backwards: assume it solved, chain back","note":"Pappus: analysis backwards, synthesis forwards.","id":"n8520547d"},{"text":"Inventor's paradox: the bolder claim is easier","note":"The more ambitious plan may have more chances of success.","id":"naeb2760c"},{"text":"Guess first, then examine the guess","id":"n03b4e071"},{"text":"Add an auxiliary element or a lemma","id":"ncf91764f"}],"id":"n7ea59b9f"},{"text":"Plausible reasoning","emoji":"\u2696\ufe0f","group":"B","side":"left","date":"Dictionary","kids":[{"text":"Heuristic reasoning finds; proof confirms","id":"n007c0030"},{"text":"B is true, so A is more credible - not proved","note":"Heuristic syllogism: sets the direction of belief, not its size.","id":"n74ad6d44"},{"text":"Signs of progress: one more datum used, an analogy appears","id":"ne635fa44"},{"text":"Extreme cases test a rule; one counter-example ends it","icons":["check"],"id":"n3a0ab7c0"},{"text":"Induction: guess the pattern, then prove n to n+1","id":"ne161679f"},{"text":"Found it by contradiction? Rewrite it directly","id":"n6dde3291"}],"id":"n47b027c6"},{"text":"Helping someone solve","emoji":"\ud83e\uddd1\u200d\ud83c\udfeb","group":"C","side":"left","date":"Part I","layout":"pyramid","kids":[{"text":"Help not too much and not too little","id":"n9fcd7f78"},{"text":"Start general, descend to specific questions","id":"n5ef7a3c7"},{"text":"Bad question: one that gives the secret away","icons":["alert"],"id":"nba73d240"},{"text":"Ask what the solver could have asked themself","id":"n644ab684"},{"text":"Skill comes by imitation and practice, like swimming","id":"n9aff0ceb"}],"id":"n911533d8"},{"text":"Attitude","emoji":"\ud83c\udf31","group":"C","side":"left","date":"Dictionary","kids":[{"text":"Determination and hope carry the work","id":"nde1d1be8"},{"text":"Work hard, then rest: the pillow helps","note":"Subconscious work returns the problem clarified.","id":"n7b39f779"},{"text":"Mastery, not pedantry: use the list with judgment","id":"na5012a86"},{"text":"Proverbs: think on the end before you begin","icons":["quote"],"id":"n49b0727f"},{"text":"Practice: 20 problems with hints in Part IV","icons":["flag"],"id":"n1b1cccf7"}],"id":"na64fa720"}],"id":"ndc76e9f0"}}</script>
+<script id="map-data" type="application/json">{"meta":{"subtitle":"A New Aspect of Mathematical Method - George Polya (1945, 2nd ed. 1957)","aha":"The plan almost always comes from a problem you have already solved: look at the unknown and find one with the same unknown.","source":"How to Solve It (EPUB), Parts I-IV, 67-article Dictionary of Heuristic","theme":"phoebe","sketch":"<svg class=\"sketch\" viewBox=\"0 0 640 190\" role=\"img\" aria-label=\"How Polya's method works: understand the problem, devise a plan, carry it out, look back. Looking back fills a store of solved problems, and that store is where the next plan comes from. When stuck on the plan, detour through a related problem.\">\n  <g fill=\"none\" stroke=\"#1F1E3D\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n    <path d=\"M14 64 Q12 50 26 49 L122 47 Q136 48 135 62 L136 102 Q135 116 121 115 L27 117 Q13 116 14 102 Z\"/>\n    <path d=\"M172 63 Q171 49 185 48 L281 49 Q294 50 294 63 L293 103 Q292 116 279 116 L186 115 Q172 115 172 102 Z\" fill=\"#E3E4FD\" stroke=\"#433A8E\" stroke-width=\"2.4\"/>\n    <path d=\"M331 62 Q330 48 344 48 L440 47 Q453 48 453 62 L454 102 Q453 116 439 116 L345 117 Q331 116 331 103 Z\"/>\n    <path d=\"M490 62 Q490 49 504 48 L612 49 Q626 49 626 63 L625 103 Q625 116 611 116 L505 116 Q490 115 490 102 Z\" fill=\"#A6D3FA\"/>\n    <path d=\"M139 83 Q152 80 167 83 M160 77 L168 83 L160 89\"/>\n    <path d=\"M298 83 Q311 86 326 83 M319 77 L327 83 L319 89\"/>\n    <path d=\"M457 83 Q470 80 485 83 M478 77 L486 83 L478 89\"/>\n    <path d=\"M300 150 Q298 138 312 137 L438 136 Q452 137 451 150 L452 172 Q451 184 437 184 L313 185 Q299 184 300 171 Z\" stroke=\"#6B6A85\" stroke-dasharray=\"5 4\"/>\n    <path d=\"M556 120 C 560 150, 520 162, 456 162 M464 156 L455 162 L464 168\" stroke=\"#1F1E3D\"/>\n    <path d=\"M300 160 C 250 160, 232 146, 232 122 M226 130 L232 120 L238 130\" stroke=\"#433A8E\" stroke-width=\"2.4\"/>\n    <path d=\"M196 46 C 190 22, 282 20, 276 44 M270 37 L276 45 L282 37\" stroke=\"#433A8E\" stroke-dasharray=\"4 4\"/>\n  <\/g>\n  <g font-family=\"Caveat, 'Bradley Hand', 'Comic Sans MS', cursive\" fill=\"#1F1E3D\" text-anchor=\"middle\" font-size=\"16\">\n    <text x=\"75\" y=\"76\">1 Understand<\/text><text x=\"75\" y=\"100\">the problem<\/text>\n    <text x=\"233\" y=\"76\" fill=\"#433A8E\">2 Devise<\/text><text x=\"233\" y=\"100\" fill=\"#433A8E\">a plan<\/text>\n    <text x=\"392\" y=\"76\">3 Carry out<\/text><text x=\"392\" y=\"100\">check each step<\/text>\n    <text x=\"558\" y=\"76\">4 Look back<\/text><text x=\"558\" y=\"100\">check, reuse<\/text>\n    <text x=\"376\" y=\"155\">problems you have<\/text><text x=\"376\" y=\"178\">solved before<\/text>\n    <text x=\"232\" y=\"16\" font-size=\"15\" fill=\"#433A8E\">stuck? solve a related problem first<\/text>\n    <text x=\"160\" y=\"178\" font-size=\"15\" fill=\"#433A8E\">look at the unknown<\/text>\n    <text x=\"575\" y=\"180\" font-size=\"15\" fill=\"#6B6A85\">fills the store<\/text>\n  <\/g>\n<\/svg>"},"groups":{"A":{"name":"The four phases"},"B":{"name":"The toolbox"},"C":{"name":"Coaching and attitude"}},"root":{"text":"How to Solve It","kids":[{"text":"Understand the problem","emoji":"\ud83d\udd0d","group":"A","side":"right","date":"Phase 1","layout":"steps","kids":[{"text":"Name the unknown, the data, the condition","icons":["target"],"note":"Problem to prove: name the hypothesis and the conclusion instead.","id":"ne0d0bc41"},{"text":"Ask if the condition can be met at all","note":"Sufficient, insufficient, redundant or contradictory?","id":"nc599f569"},{"text":"Draw a figure, pick good notation","id":"n4dd5e285"},{"text":"Split the condition into parts, write each down","id":"nea09e45d"},{"text":"You must want the solution before you seek it","icons":["heart"],"id":"nbbd68420"}],"id":"ndf7cdbfe"},{"text":"Devise a plan","emoji":"\ud83d\udca1","group":"A","side":"right","date":"Phase 2","layout":"steps","kids":[{"text":"Have you seen it before? Know a related problem?","id":"nc48bf838"},{"text":"Look at the unknown: same unknown, reuse its plan","icons":["star"],"hl":"#E3E4FD","note":"Find a familiar problem having the same or a similar unknown.","id":"n565b68ef","bold":true},{"text":"Use its result, its method, or add an auxiliary element","id":"n878067c2"},{"text":"Restate the problem; go back to definitions","id":"n07adfb84"},{"text":"Still stuck: solve a related problem first","note":"More general, more special, analogous, or just a part of it.","id":"ncdfbe2d1"},{"text":"Check: did you use all the data and the whole condition?","icons":["check"],"id":"n1f259b46"}],"id":"n630f7d48"},{"text":"Carry out the plan","emoji":"\ud83d\udee0\ufe0f","group":"A","side":"right","date":"Phase 3","layout":"steps","kids":[{"text":"Check every step as you go","id":"nf1ca31b4"},{"text":"See it is correct, then prove it is correct","id":"nc551acc2"},{"text":"Check the big steps before the small ones","id":"n17f5f1d4"},{"text":"Plausible while planning, strict while executing","icons":["alert"],"id":"n3a5ecd3f"}],"id":"n10102a93"},{"text":"Look back","emoji":"\ud83d\udd01","group":"A","side":"right","date":"Phase 4","layout":"cycle","kids":[{"text":"Check the result and the argument","id":"nff186854"},{"text":"Derive it differently; see it at a glance","id":"n0f754508"},{"text":"Test: symmetry, special cases, dimension","id":"na0095e0c"},{"text":"Reuse the result or the method elsewhere","note":"A method is a device you use twice.","id":"n216a38fc"},{"text":"No problem is ever completely exhausted","icons":["bulb"],"id":"n4e8d67e4"}],"id":"nf17a8b8f"},{"text":"Plan-finding moves","emoji":"\ud83e\uddf0","group":"B","side":"left","date":"Dictionary","layout":"grid","kids":[{"text":"Auxiliary problem: go around the obstacle","id":"nc9d47451"},{"text":"Generalize, specialize, or find an analogy","id":"naba400f5"},{"text":"Keep part of the condition, see how the unknown varies","id":"n627139cb"},{"text":"Decompose and recombine into a nearer problem","id":"nc8a69520"},{"text":"Working backwards: assume it solved, chain back","note":"Pappus: analysis backwards, synthesis forwards.","id":"n8520547d"},{"text":"Inventor's paradox: the bolder claim is easier","note":"The more ambitious plan may have more chances of success.","id":"naeb2760c"},{"text":"Guess first, then examine the guess","id":"n03b4e071"},{"text":"Add an auxiliary element or a lemma","id":"ncf91764f"}],"id":"n7ea59b9f"},{"text":"Plausible reasoning","emoji":"\u2696\ufe0f","group":"B","side":"left","date":"Dictionary","kids":[{"text":"Heuristic reasoning finds; proof confirms","id":"n007c0030"},{"text":"B is true, so A is more credible - not proved","note":"Heuristic syllogism: sets the direction of belief, not its size.","id":"n74ad6d44"},{"text":"Signs of progress: one more datum used, an analogy appears","id":"ne635fa44"},{"text":"Extreme cases test a rule; one counter-example ends it","icons":["check"],"id":"n3a0ab7c0"},{"text":"Induction: guess the pattern, then prove n to n+1","id":"ne161679f"},{"text":"Found it by contradiction? Rewrite it directly","id":"n6dde3291"}],"id":"n47b027c6"},{"text":"Helping someone solve","emoji":"\ud83e\uddd1\u200d\ud83c\udfeb","group":"C","side":"left","date":"Part I","layout":"pyramid","kids":[{"text":"Help not too much and not too little","id":"n9fcd7f78"},{"text":"Start general, descend to specific questions","id":"n5ef7a3c7"},{"text":"Bad question: one that gives the secret away","icons":["alert"],"id":"nba73d240"},{"text":"Ask what the solver could have asked themself","id":"n644ab684"},{"text":"Skill comes by imitation and practice, like swimming","id":"n9aff0ceb"}],"id":"n911533d8"},{"text":"Attitude","emoji":"\ud83c\udf31","group":"C","side":"left","date":"Dictionary","kids":[{"text":"Determination and hope carry the work","id":"nde1d1be8"},{"text":"Work hard, then rest: the pillow helps","note":"Subconscious work returns the problem clarified.","id":"n7b39f779"},{"text":"Mastery, not pedantry: use the list with judgment","id":"na5012a86"},{"text":"Proverbs: think on the end before you begin","icons":["quote"],"id":"n49b0727f"},{"text":"Practice: 20 problems with hints in Part IV","icons":["flag"],"id":"n1b1cccf7"}],"id":"na64fa720"}],"id":"ndc76e9f0"}}</script>
 <script>
 "use strict";
 const PRISTINE = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
 const NS = "http://www.w3.org/2000/svg";
 let DATA = JSON.parse(document.getElementById("map-data").textContent);
-/* art is large and never edited here: keep it out of DATA so undo snapshots stay small */
-const ART = DATA.art || {}; delete DATA.art;
+/* Illustrated view and canvas positions were removed 2026-12-19: drop their data from older files */
+["art", "styles", "packs"].forEach(k => delete DATA[k]); if (DATA.meta) delete DATA.meta.cardStyle;
 
 /* ---------- themes (light only) ---------- */
 const THEMES = {
@@ -251,7 +232,7 @@ const LAYOUTS = ["list", "steps", "grid", "cycle", "pyramid"];
 
 /* ---------- state ---------- */
 let view = "mind", selId = null, editing = null, dirty = false, searchQ = "", matchIdx = -1;
-const cam = { mind:{tx:0, ty:0, k:1, fitted:false}, canvas:{tx:0, ty:0, k:1, fitted:false} };
+const cam = { mind:{tx:0, ty:0, k:1, fitted:false} };
 const undoStack = [], redoStack = [];
 let LAYOUT = new Map();
 
@@ -297,17 +278,28 @@ function wrap(text, st, maxW) {
   const out = [];
   String(text || " ").split("\n").forEach(par => {
     const words = par.split(" "); let line = "";
-    words.forEach(w => { const t = line ? line + " " + w : w; if (mctx.measureText(t).width > maxW && line) { out.push(line); line = w; } else line = t; });
+    words.forEach(w => {
+      const t = line ? line + " " + w : w;
+      if (mctx.measureText(t).width <= maxW) { line = t; return; }
+      if (line) { out.push(line); line = ""; }
+      /* a single run wider than maxW (CJK has no spaces): break it by character */
+      [...w].forEach(ch => { if (mctx.measureText(line + ch).width > maxW && line) { out.push(line); line = ch; } else line += ch; });
+    });
     out.push(line || " ");
   });
   return { lines:out, w:Math.max(...out.map(l => mctx.measureText(l).width)) };
 }
+const CJK = "'PingFang SC', 'Hiragino Sans GB', 'Noto Sans SC', 'Microsoft YaHei', sans-serif";
+function origStyle(st) { return { fam:"Inter, " + CJK, size:st.size - 2, weight:400, lh:st.lh - 3 }; }
 function measure(n, depth, boxed) {
   const st = styleFor(depth); const label = (n.emoji ? n.emoji + " " : "") + (n.text || "");
+  if (n.bold && depth >= 2) st.weight = 600; /* drawNode paints bold at 600; measure at the same weight or the note icon lands on the text */
   const wr = wrap(label, st, st.max);
   const iw = n.icons.length * 20, nw = n.note ? 20 : 0;
   const px = boxed && depth >= 2 ? 12 : st.px, py = boxed && depth >= 2 ? 8 : st.py;
-  return { st, lines:wr.lines, w:Math.ceil(wr.w + iw + nw + 2 * px), h:wr.lines.length * st.lh + 2 * py, iw, px, py };
+  let ol = [], ow = 0, ost = null;
+  if (n.orig) { ost = origStyle(st); const ow2 = wrap(n.orig, ost, st.max); ol = ow2.lines; ow = ow2.w; }
+  return { st, lines:wr.lines, ost, olines:ol, w:Math.ceil(Math.max(wr.w + iw + nw, ow + iw) + 2 * px), h:wr.lines.length * st.lh + ol.length * (ost ? ost.lh : 0) + 2 * py, iw, px, py };
 }
 
 /* ---------- mind map layout ---------- */
@@ -344,7 +336,7 @@ function layoutMind() {
 }
 function anchorY(n, m, boxed) { return boxed ? m.h / 2 : m.h - 1; }
 
-/* ---------- svg node drawing (shared by mind map and canvas) ---------- */
+/* ---------- svg node drawing ---------- */
 function drawIcons(g, n, x, cy) {
   n.icons.forEach((ic, i) => {
     const gx = x + i * 20;
@@ -358,12 +350,11 @@ function drawIcons(g, n, x, cy) {
   });
 }
 function drawNode(n, m, mode) {
-  const d = m.d, br = branchOf(n.id), boxed = mode === "canvas" || d < 2 || !!n.hl;
-  const g = el("g", { class:"node", "data-id":n.id, transform:"translate(" + m.x + "," + m.y + ")", style:"cursor:" + (mode === "canvas" ? "move" : "pointer") }, vp);
+  const d = m.d, br = branchOf(n.id), boxed = d < 2 || !!n.hl;
+  const g = el("g", { class:"node", "data-id":n.id, transform:"translate(" + m.x + "," + m.y + ")", style:"cursor:pointer" }, vp);
   let fill = T.paper, stroke = "none", txt = T.ink;
   if (d === 0) { fill = T.main; txt = "#FFFFFF"; }
   else if (d === 1) { fill = br.fill; stroke = br.line; }
-  else if (mode === "canvas") { fill = T.paper; stroke = br.line; }
   if (n.hl) fill = n.hl;
   if (boxed) el("rect", { width:m.w, height:m.h, rx:d === 0 ? 14 : 10, fill, stroke, "stroke-width":d === 1 ? 1.5 : 1.2 }, g);
   else el("line", { x1:0, x2:m.w, y1:m.h - 1, y2:m.h - 1, stroke:br.line, "stroke-width":1.5, "stroke-linecap":"round", opacity:0.6 }, g);
@@ -373,6 +364,10 @@ function drawNode(n, m, mode) {
   drawIcons(g, n, px, py + m.st.lh / 2);
   const t = el("text", { "font-family":m.st.fam, "font-size":m.st.size, "font-weight":(n.bold || d < 2) ? 600 : m.st.weight, fill:txt }, g);
   m.lines.forEach((ln, i) => { const s = el("tspan", { x:px + m.iw, y:py + (i + 1) * m.st.lh - m.st.lh * 0.28 }, t); s.textContent = ln; });
+  if (m.olines.length) {
+    const base = py + m.lines.length * m.st.lh, ot = el("text", { class:"orig-svg", "font-family":m.ost.fam, "font-size":m.ost.size, fill:d === 0 ? "#FFFFFF" : T.muted }, g);
+    m.olines.forEach((ln, i) => { const s = el("tspan", { x:px + m.iw, y:base + (i + 1) * m.ost.lh - m.ost.lh * 0.28 }, ot); s.textContent = ln; });
+  }
   if (n.note) {
     const ng = el("g", { transform:"translate(" + (m.w - px - 16) + "," + (py + m.st.lh / 2 - 8) + ") scale(0.6667)" }, g);
     el("path", { d:NOTE_PATH, fill:"none", stroke:d === 0 ? "#FFFFFF" : T.muted, "stroke-width":2, "stroke-linejoin":"round" }, ng);
@@ -407,36 +402,6 @@ function renderMind() {
     });
   });
   walk(R(), n => { const m = LAYOUT.get(n.id); if (m) drawNode(n, m, "mind"); });
-  applyCam();
-}
-
-/* ---------- canvas view (free positions) ---------- */
-function layoutCanvas() {
-  const base = layoutMind(), L = new Map();
-  walk(R(), (n, d) => {
-    if (!base.has(n.id)) return;
-    const m = measure(n, d, true); m.d = d;
-    const b = base.get(n.id);
-    m.x = n.cx != null ? n.cx : Math.round(b.x * 1.15); m.y = n.cy != null ? n.cy : Math.round(b.y * 1.35);
-    L.set(n.id, m);
-  });
-  return L;
-}
-function renderCanvas() {
-  vp.innerHTML = ""; LAYOUT = layoutCanvas();
-  const defs = el("defs", {}, vp), mk = el("marker", { id:"arr", viewBox:"0 0 10 10", refX:9, refY:5, markerWidth:7, markerHeight:7, orient:"auto-start-reverse" }, defs);
-  el("path", { d:"M0 0L10 5L0 10z", fill:T.muted }, mk);
-  walk(R(), n => {
-    const m = LAYOUT.get(n.id); if (!m) return;
-    visKids(n).forEach(k => {
-      const km = LAYOUT.get(k.id); if (!km) return;
-      const pc = m.x + m.w / 2, kc = km.x + km.w / 2, right = kc >= pc;
-      const x1 = right ? m.x + m.w : m.x, y1 = m.y + m.h / 2, x2 = right ? km.x - 2 : km.x + km.w + 2, y2 = km.y + km.h / 2;
-      const mx = (x1 + x2) / 2;
-      el("path", { d:"M" + x1 + " " + y1 + " C" + mx + " " + y1 + " " + mx + " " + y2 + " " + x2 + " " + y2, fill:"none", stroke:T.muted, "stroke-width":1.4, opacity:0.7, "marker-end":"url(#arr)" }, vp);
-    });
-  });
-  walk(R(), n => { const m = LAYOUT.get(n.id); if (m) drawNode(n, m, "canvas"); });
   applyCam();
 }
 
@@ -479,7 +444,6 @@ board.addEventListener("pointerdown", e => {
   const node = e.target.closest(".node"); const c = cam[view];
   if (node) {
     const id = node.dataset.id; select(id);
-    if (view === "canvas") { const m = LAYOUT.get(id); drag = { type:"node", id, sx:e.clientX, sy:e.clientY, ox:m.x, oy:m.y, moved:false }; try { board.setPointerCapture(e.pointerId); } catch (_) {} }
     return;
   }
   drag = { type:"pan", sx:e.clientX, sy:e.clientY, tx:c.tx, ty:c.ty, moved:false }; board.classList.add("panning"); try { board.setPointerCapture(e.pointerId); } catch (_) {}
@@ -488,10 +452,6 @@ board.addEventListener("pointermove", e => {
   if (!drag) return; const c = cam[view], dx = e.clientX - drag.sx, dy = e.clientY - drag.sy;
   if (Math.abs(dx) + Math.abs(dy) > 3) drag.moved = true;
   if (drag.type === "pan") { c.tx = drag.tx + dx; c.ty = drag.ty + dy; applyCam(); }
-  else if (drag.moved) {
-    if (!drag.pushed) { undoStack.push(snapshot()); redoStack.length = 0; drag.pushed = true; dirty = true; }
-    const f = find(drag.id).n; f.cx = Math.round(drag.ox + dx / c.k); f.cy = Math.round(drag.oy + dy / c.k); renderCanvas();
-  }
 });
 board.addEventListener("pointerup", e => {
   if (drag && drag.type === "pan" && !drag.moved) select(null);
@@ -501,7 +461,7 @@ board.addEventListener("dblclick", e => { const hit = document.elementFromPoint(
 
 /* ---------- inline editor for svg views ---------- */
 function startEdit(id) {
-  if (view !== "mind" && view !== "canvas") { const s = htmlView.querySelector('[data-id="' + id + '"] .it, .it[data-id="' + id + '"]'); if (s) htmlEdit(s, id); return; }
+  if (view !== "mind") { const s = htmlView.querySelector('[data-id="' + id + '"] .it, .it[data-id="' + id + '"]'); if (s) htmlEdit(s, id); return; }
   const g = vp.querySelector('.node[data-id="' + id + '"]'); if (!g) return;
   const f = find(id), m = LAYOUT.get(id), c = cam[view], sr = $("stage").getBoundingClientRect(), gr = g.getBoundingClientRect();
   const ta = document.createElement("textarea"); ta.className = "editor"; ta.value = f.n.text || "";
@@ -562,7 +522,7 @@ function removeNode(id) {
 }
 function setProp(id, k, v) { mutate(() => { const f = find(id); if (v == null || v === "") delete f.n[k]; else f.n[k] = v; }); }
 function toggleIcon(id, ic) { mutate(() => { const n = find(id).n; const i = n.icons.indexOf(ic); if (i >= 0) n.icons.splice(i, 1); else { if (ic[0] === "p") n.icons = n.icons.filter(x => x[0] !== "p" || x.length !== 2); n.icons.push(ic); } }); }
-function foldAll(v) { mutate(() => walk(R(), (n, d) => { if (d >= 1 && n.kids.length) n.collapsed = v; })); cam.mind.fitted = false; cam.canvas.fitted = false; render(); }
+function foldAll(v) { mutate(() => walk(R(), (n, d) => { if (d >= 1 && n.kids.length) n.collapsed = v; })); cam.mind.fitted = false; render(); }
 
 /* ---------- selection and navigation ---------- */
 function select(id) { if (id === selId && id) { if (cam[view]) centerOn(id); return; } selId = id; render(); if (id && cam[view]) centerOn(id); }
@@ -581,7 +541,7 @@ function navigate(key) {
 }
 
 /* ---------- search ---------- */
-function isMatch(n) { return searchQ && ((n.text || "").toLowerCase().includes(searchQ) || (n.note || "").toLowerCase().includes(searchQ)); }
+function isMatch(n) { return searchQ && ((n.text || "").toLowerCase().includes(searchQ) || (n.note || "").toLowerCase().includes(searchQ) || (n.orig || "").toLowerCase().includes(searchQ)); }
 function matches() { const out = []; walk(R(), n => { if (isMatch(n)) out.push(n.id); }); return out; }
 function nextMatch() {
   const ms = matches(); if (!ms.length) { toast("No match"); return; }
@@ -604,6 +564,7 @@ function label(n, parent, cls) {
   if (isMatch(n)) s.classList.add("match");
   if (n.hl) { s.style.background = n.hl; s.style.padding = "1px 5px"; }
   if (n.note) h("span", "note-tag", wrapEl, "note");
+  if (n.orig) h("span", "orig", wrapEl, n.orig);
   if (selId === n.id) s.classList.add("sel-ring");
   return s;
 }
@@ -664,6 +625,7 @@ function renderOutline() {
     const tx = h("div", "tx", r, n.text); tx.contentEditable = "true"; tx.dataset.id = n.id; tx.spellcheck = false;
     if (n.hl) tx.style.background = n.hl; if (isMatch(n)) tx.classList.add("match");
     if (n.note) h("span", "note-tag", r, "note");
+    if (n.orig) h("span", "orig", r, n.orig);
     tx.addEventListener("focus", () => { if (selId !== n.id) { selId = n.id; renderPanel(); } });
     tx.addEventListener("blur", () => { const v = tx.textContent.trim(); if (v && v !== find(n.id).n.text) mutate(() => { find(n.id).n.text = v; }, true); });
     tx.addEventListener("keydown", e => outlineKey(e, n.id, tx));
@@ -697,52 +659,6 @@ function outlineKey(e, id, tx) {
 /* html view clicks */
 htmlView.addEventListener("click", e => { const s = e.target.closest(".it"); if (s && s.getAttribute("contenteditable") !== "true" && s.dataset.id !== selId) { selId = s.dataset.id; render(); } });
 htmlView.addEventListener("dblclick", e => { const s = e.target.closest(".it"); if (s) htmlEdit(htmlView.querySelector('.it[data-id="' + s.dataset.id + '"]'), s.dataset.id); });
-
-/* ---------- illustrated cards (art from baoyu + Codex, text live) ---------- */
-let showGallery = false;
-function artFor(style, id) { return (ART[style] || {})[id]; }
-function styleList() { return DATA.styles || []; }
-function currentStyle() { const ss = styleList(); const m = DATA.meta || {}; return ss.find(s => s.id === m.cardStyle) ? m.cardStyle : (ss[0] || {}).id; }
-function illusNodes() { const ids = new Set(); Object.values(ART).forEach(o => Object.keys(o).forEach(k => ids.add(k))); const out = []; walk(R(), n => { if (ids.has(n.id)) out.push(n); }); return out; }
-function pickStyle(id) { DATA.meta = DATA.meta || {}; if (DATA.meta.cardStyle === id) return; mutate(() => { DATA.meta.cardStyle = id; }); }
-function thumbOf(style) { const o = ART[style] || {}; const k = Object.keys(o)[0]; return k ? o[k].src : ""; }
-function renderIllus() {
-  htmlView.innerHTML = "";
-  const ss = styleList(), cur = currentStyle();
-  if (!ss.length) { h("p", "empty", htmlView, "No illustrated styles in this file yet. Ask Claude to draw cards with doc-visual-studio."); return; }
-  const bar = h("div", "ill-bar", htmlView);
-  const top = h("div", "ill-row", bar);
-  const gb = h("button", showGallery ? "on" : "", top, showGallery ? "Hide style gallery" : "Browse all styles"); gb.onclick = () => { showGallery = !showGallery; render(); };
-  h("span", "hint", top, ss.length + " styles - pick one, every card redraws in it");
-  const packs = {}; ss.forEach(s => (packs[s.pack] = packs[s.pack] || []).push(s));
-  Object.entries(packs).forEach(([pk, list]) => {
-    const row = h("div", "ill-row", bar); h("span", "pk", row, (DATA.packs || {})[pk] || pk);
-    list.forEach(s => { const c = h("button", "chip" + (s.id === cur ? " on" : ""), row); const t = thumbOf(s.id); if (t) { const im = h("img", null, c); im.src = t; im.alt = ""; } h("span", null, c, s.name); c.onclick = () => pickStyle(s.id); });
-  });
-  if (showGallery) {
-    const g = h("div", "gal", htmlView);
-    ss.forEach(s => {
-      const box = h("div", "gs" + (s.id === cur ? " on" : ""), g); box.onclick = () => { showGallery = false; pickStyle(s.id); render(); };
-      const im = h("div", "im", box); Object.values(ART[s.id] || {}).slice(0, 2).forEach(a => { const i = h("img", null, im); i.src = a.src; i.alt = ""; });
-      h("div", "nm", box, s.name); h("div", "src", box, s.source || "");
-    });
-  }
-  const wrapC = h("div", "icards", htmlView), sty = ss.find(s => s.id === cur);
-  illusNodes().forEach(n => {
-    const card = h("div", "icard", wrapC), art = h("div", "art", card), a = artFor(cur, n.id);
-    if (a) {
-      const im = h("img", null, art); im.src = a.src; im.alt = n.text + " - " + sty.name;
-      if (a.grid) { const [rows, cols] = a.grid; let k = 0; for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) { if (k >= n.kids.length) break; const b = h("div", "bdg", art, String(++k)); b.style.left = "calc(" + (c * 100 / cols) + "% + 2.2%)"; b.style.top = "calc(" + (r * 100 / rows) + "% + " + (rows === 1 ? 10 : 3) + "%)"; } }
-    } else {
-      const m = h("div", "miss", art); h("div", null, m, "Not drawn in " + sty.name + " yet.");
-      h("div", null, m, "Ask Claude: draw '" + n.text + "' in " + sty.name + ".");
-      const others = ss.filter(s => artFor(s.id, n.id)); if (others.length) { const r = h("div", "ill-row", m); others.slice(0, 4).forEach(s => { const c = h("button", "chip", r, s.name); c.onclick = () => pickStyle(s.id); }); }
-    }
-    const tx = h("div", "tx", card), tt = h("div", "tt", tx); label(n, tt);
-    const ol = h("ol", null, tx); n.kids.forEach(k => { const li = h("li", null, ol); label(k, li); });
-    h("div", "cap", tx, sty.name + " - art drawn without words by baoyu-image-gen; text is live and editable.");
-  });
-}
 
 /* ---------- format panel ---------- */
 function renderPanel() {
@@ -789,6 +705,10 @@ function renderPanel() {
     dt.onchange = () => setProp(n.id, "date", dt.value.trim() || null);
   }
 
+  h("h3", null, panel, "Original text");
+  const oi = h("input", null, panel); oi.type = "text"; oi.value = n.orig || ""; oi.placeholder = "Term or phrase in the book's own language"; oi.style.width = "100%";
+  oi.onchange = () => setProp(n.id, "orig", oi.value.trim() || null); oi.addEventListener("keydown", e => e.stopPropagation());
+
   h("h3", null, panel, "Note");
   const ta = h("textarea", null, panel); ta.value = n.note || ""; ta.placeholder = "Add a note, quote or page number";
   ta.onchange = () => setProp(n.id, "note", ta.value.trim() || null);
@@ -831,10 +751,10 @@ themeSel.onchange = () => { mutate(() => { DATA.meta = DATA.meta || {}; DATA.met
 /* ---------- render dispatcher ---------- */
 function render() {
   renderHeader();
-  const svgView = view === "mind" || view === "canvas";
+  const svgView = view === "mind";
   board.style.display = svgView ? "block" : "none"; $("zoomctl").style.display = svgView ? "flex" : "none"; htmlView.hidden = svgView;
-  if (view === "mind") renderMind(); else if (view === "canvas") renderCanvas();
-  else if (view === "cards") renderCards(); else if (view === "illus") renderIllus(); else if (view === "timeline") renderTimeline(); else renderOutline();
+  if (view === "mind") renderMind();
+  else if (view === "cards") renderCards(); else if (view === "timeline") renderTimeline(); else renderOutline();
   renderPanel();
   $("undo").disabled = false; $("redo").disabled = false;
 }
@@ -848,7 +768,7 @@ $("zIn").onclick = () => zoomAt(1.2); $("zOut").onclick = () => zoomAt(1 / 1.2);
 $("undo").onclick = undo; $("redo").onclick = redo;
 $("foldAll").onclick = () => foldAll(true); $("unfoldAll").onclick = () => foldAll(false);
 $("helpBtn").onclick = () => $("help").classList.toggle("hide");
-$("ideaBtn").onclick = () => { DATA.meta = DATA.meta || {}; DATA.meta.showIdea = DATA.meta.showIdea === false; dirty = true; render(); setTimeout(() => { cam.mind.fitted = cam.canvas.fitted = false; render(); }, 0); };
+$("ideaBtn").onclick = () => { DATA.meta = DATA.meta || {}; DATA.meta.showIdea = DATA.meta.showIdea === false; dirty = true; render(); setTimeout(() => { cam.mind.fitted = false; render(); }, 0); };
 $("search").addEventListener("input", e => { searchQ = e.target.value.trim().toLowerCase(); matchIdx = -1; render(); });
 $("search").addEventListener("keydown", e => { e.stopPropagation(); if (e.key === "Enter") { e.preventDefault(); nextMatch(); } if (e.key === "Escape") { e.target.value = ""; searchQ = ""; render(); e.target.blur(); } });
 $("save").onclick = saveHtml;
@@ -859,7 +779,7 @@ function toAsciiJson(obj) {
 }
 function saveHtml() {
   if (editing) commitEdit();
-  const json = toAsciiJson(Object.assign({}, DATA, { art:ART }));
+  const json = toAsciiJson(DATA);
   const re = /(<script id="map-data" type="application\/json">)([\s\S]*?)(<\/script>)/;
   const out = PRISTINE.replace(re, (all, a, b, c) => a + json + c).replace(/[^\x00-\x7f]/gu, ch => "&#" + ch.codePointAt(0) + ";");
   const blob = new Blob([out], { type:"text/html" });
@@ -898,7 +818,7 @@ window.addEventListener("resize", () => { if (cam[view]) applyCam(); });
 
 /* ---------- boot ---------- */
 applyTheme(); render();
-if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { cam.mind.fitted = cam.canvas.fitted = false; render(); });
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { cam.mind.fitted = false; render(); });
 </script>
 </body>
 </html>
