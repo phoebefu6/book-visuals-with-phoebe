@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Heuristics Deck - 48 moves from Polya's How to Solve It</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Inter:wght@400;500;600&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --violet:#433A8E; --ink:#1F1E3D; --tint:#E3E4FD; --sky:#A6D3FA; --petal:#F5D3E6; --muted:#5E5D7A; --line:#D9DAF0; --paper:#FFFFFF; --wash:#F7F7FE;
+  --u:#A6D3FA; --u-bg:#EEF6FE; --p:#9FA1F8; --p-bg:#ECEDFE; --c:#E9A9CB; --c-bg:#FCF1F7; --l:#7FB8E8; --l-bg:#F1F7FD; --m:#B7B2DA; --m-bg:#F5F4FB;
+  --hand:Caveat,'Bradley Hand','Segoe Print','Comic Sans MS',cursive;
+  --head:Poppins,'Helvetica Neue',Arial,sans-serif;
+  --body:Inter,'Helvetica Neue',Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body)}
+a{color:var(--violet)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 28px}
+header.hero{display:grid;grid-template-columns:1.1fr 1fr;gap:28px;align-items:center;padding:36px 0 18px}
+.home{display:inline-block;font:600 13px var(--body);color:var(--violet);text-decoration:none;background:var(--tint);border-radius:999px;padding:5px 12px;margin:0 0 14px}
+.home[hidden]{display:none}
+.kicker{font-family:var(--hand);font-size:24px;color:var(--violet);margin:0 0 2px}
+h1{font-family:var(--head);font-weight:700;font-size:44px;line-height:1.08;margin:0 0 12px;letter-spacing:-.5px}
+h1 em{font-style:normal;color:var(--violet);background:linear-gradient(transparent 62%, var(--tint) 62%)}
+.lede{font-size:17px;line-height:1.55;color:var(--muted);margin:0 0 18px;max-width:560px}
+.lede b{color:var(--ink);font-weight:600}
+.hero svg{width:100%;height:auto;display:block}
+.how{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;color:var(--muted);margin:0}
+.how span{display:flex;align-items:center;gap:6px}
+.how i{font-style:normal;font-family:var(--head);font-weight:600;width:22px;height:22px;border-radius:50%;background:var(--tint);color:var(--violet);display:inline-flex;align-items:center;justify-content:center;font-size:12px}
+
+.bar{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);padding:12px 0}
+.bar .wrap{display:flex;gap:10px;align-items:center;flex-wrap:nowrap}
+.chips{display:flex;gap:6px;flex-wrap:nowrap;flex:0 1 auto;min-width:0;overflow-x:auto;scrollbar-width:none;padding:2px}
+.chips::-webkit-scrollbar{display:none}
+.chip{font:500 13px var(--body);border:1.5px solid var(--line);background:var(--paper);color:var(--ink);border-radius:999px;padding:6px 12px;cursor:pointer;display:flex;align-items:center;gap:6px;white-space:nowrap}
+.chip .dot{width:10px;height:10px;border-radius:50%}
+.chip .n{color:var(--muted);font-size:12px}
+.chip[aria-pressed="true"]{border-color:var(--violet);background:var(--tint);color:var(--violet)}
+.spacer{flex:1}
+.search{font:400 14px var(--body);border:1.5px solid var(--line);border-radius:999px;padding:7px 14px;width:170px;color:var(--ink)}
+.search:focus,.chip:focus-visible,.btn:focus-visible,.card:focus-visible{outline:2px solid var(--violet);outline-offset:2px}
+.btn{font:600 14px var(--head);border:0;border-radius:999px;padding:9px 18px;cursor:pointer;white-space:nowrap}
+.btn.primary{background:var(--violet);color:#fff}
+.btn.ghost{background:var(--tint);color:var(--violet)}
+
+main{padding:22px 0 10px}
+.count{font-size:13px;color:var(--muted);margin:0 0 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(214px,1fr));gap:18px}
+.card{position:relative;height:348px;perspective:1200px;cursor:pointer;border:0;padding:0;background:none;text-align:left;font:inherit;color:inherit}
+.inner{position:absolute;inset:0;transition:transform .55s cubic-bezier(.2,.7,.2,1);transform-style:preserve-3d}
+.card.flipped .inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;border-radius:16px;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;border:1.5px solid var(--line);background:var(--paper);display:flex;flex-direction:column}
+.front{padding:0}
+.front .band{height:92px;position:relative;display:flex;align-items:flex-end;justify-content:space-between;padding:10px 14px}
+.front .band svg{position:absolute;right:10px;top:8px;width:74px;height:74px}
+.num{font:700 13px var(--head);color:var(--ink);background:rgba(255,255,255,.85);border-radius:8px;padding:2px 8px;position:relative}
+.pill{font:600 11px var(--body);text-transform:uppercase;letter-spacing:.6px;color:var(--ink);background:rgba(255,255,255,.85);border-radius:999px;padding:3px 9px;position:absolute;left:14px;top:12px}
+.front .body{padding:14px 16px 12px;display:flex;flex-direction:column;flex:1}
+.name{font:600 18px/1.25 var(--head);margin:0 0 10px;color:var(--ink)}
+.ask{font-family:var(--hand);font-size:21px;line-height:1.15;color:var(--violet);margin:0}
+.hint{margin-top:auto;font-size:12px;color:var(--muted);display:flex;justify-content:space-between}
+.back{transform:rotateY(180deg);padding:14px 16px 12px;font-size:12.6px;line-height:1.42}
+.back h3{font:600 14px/1.25 var(--head);margin:0 0 8px;color:var(--violet)}
+.back dl{margin:0}
+.back dt{font:600 10.5px var(--body);text-transform:uppercase;letter-spacing:.7px;color:var(--muted);margin:7px 0 1px}
+.back dt:first-child{margin-top:0}
+.back dd{margin:0;color:var(--ink)}
+.back .ex{background:var(--wash);border-radius:8px;padding:5px 8px;margin-top:2px}
+.back .foot{margin-top:auto;display:flex;justify-content:space-between;align-items:center;padding-top:6px;font-size:11.5px;color:var(--muted)}
+.fname{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-right:8px;font-weight:600;color:var(--violet)}
+.copy{font:600 11.5px var(--body);border:1.5px solid var(--line);background:var(--paper);color:var(--violet);border-radius:999px;padding:3px 10px;cursor:pointer}
+.card.drawn .face{box-shadow:0 0 0 3px var(--violet),0 10px 28px rgba(67,58,142,.18)}
+.card.star .front .name::after{content:" \2605";color:var(--violet)}
+.card[hidden]{display:none}
+.empty{display:none;text-align:center;padding:40px;color:var(--muted)}
+
+.legend{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin:34px 0 8px}
+.legend div{border-radius:12px;padding:12px 14px;font-size:13px;line-height:1.45;color:var(--ink)}
+.legend b{font-family:var(--head);display:block;font-size:14px;margin-bottom:2px}
+footer{border-top:1px solid var(--line);margin-top:30px;padding:18px 0 36px;font-size:13px;color:var(--muted);line-height:1.6}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--paper);color:var(--ink);border:1.5px solid var(--violet);border-radius:999px;padding:9px 18px;font-size:14px;box-shadow:0 8px 24px rgba(31,30,61,.12);opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
+@media (prefers-reduced-motion:reduce){.inner{transition:none}}
+@media (max-width:860px){header.hero{grid-template-columns:1fr}h1{font-size:34px}.legend{grid-template-columns:1fr 1fr}.search{width:130px}#flipAll,.spacer{display:none}.chips{flex:1 1 auto}}
+@media (max-width:540px){.search{display:none}.legend{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+  <div>
+    <a class="home" id="homeLink" href="../../index.html" title="Back to all books">&larr; All books</a>
+    <p class="kicker">a deck for when you are stuck</p>
+    <h1>The <em>Heuristics Deck</em></h1>
+    <p class="lede">48 moves from George Polya's <b>How to Solve It</b> (1945), the book that taught generations how to think through a problem they have never seen. Each card is one question you can ask yourself. <b>Flip a card</b> for when to use it, how, and an example - or let the deck <b>pick one for you</b>.</p>
+    <p class="how"><span><i>1</i>Pick your stage</span><span><i>2</i>Flip a card</span><span><i>3</i>Ask its question of your problem</span></p>
+  </div>
+  <svg viewBox="0 0 520 300" role="img" aria-label="Hand-drawn sketch: a tangled problem on the left, a card held up with a question mark in the middle, and a clear path on the right leading to a flag. Asking the right question untangles the problem.">
+    <g fill="none" stroke="#1F1E3D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M40 150 C 60 92, 132 100, 118 146 C 106 190, 52 176, 70 130 C 86 92, 150 120, 128 168 C 110 206, 40 196, 58 146 C 72 112, 120 128, 104 160" stroke="#5E5D7A"/>
+      <path d="M150 150 Q 168 146 186 150 M178 143 L188 150 L178 157"/>
+      <path d="M212 62 Q 210 48 224 47 L 318 45 Q 332 46 331 60 L 334 222 Q 333 236 319 236 L 226 238 Q 212 237 212 223 Z" fill="#ECEDFE" stroke="#433A8E" stroke-width="2.6"/>
+      <path d="M226 70 L 316 69" stroke="#9FA1F8" stroke-width="10" opacity=".55"/>
+      <path d="M252 118 C 252 96, 296 94, 294 118 C 293 134, 272 134, 272 154 L 272 164" stroke="#433A8E" stroke-width="5"/>
+      <path d="M271 184 L 273 186" stroke="#433A8E" stroke-width="7"/>
+      <path d="M196 238 C 204 252, 214 260, 230 262 M 214 244 C 216 256, 226 264, 240 264" stroke="#5E5D7A"/>
+      <path d="M352 150 Q 370 154 388 150 M380 143 L390 150 L380 157"/>
+      <path d="M406 210 C 430 190, 412 166, 438 150 C 460 136, 448 112, 474 100" stroke="#433A8E" stroke-width="2.4" stroke-dasharray="6 6"/>
+      <path d="M474 100 L 474 52"/>
+      <path d="M474 54 L 504 62 L 474 72" fill="#F5D3E6"/>
+      <path d="M396 216 Q 404 212 412 216" stroke="#5E5D7A"/>
+    </g>
+    <g font-family="Caveat,'Bradley Hand','Comic Sans MS',cursive" font-size="21" fill="#1F1E3D" text-anchor="middle">
+      <text x="88" y="230">your problem</text>
+      <text x="272" y="203" font-size="19" fill="#433A8E">What is the</text>
+      <text x="272" y="228" font-size="19" fill="#433A8E">unknown?</text>
+      <text x="272" y="288" fill="#5E5D7A">draw one card</text>
+      <text x="456" y="244">a way in</text>
+    </g>
+  </svg>
+</header>
+</div>
+
+<nav class="bar" aria-label="Filter cards">
+  <div class="wrap">
+    <div class="chips" id="chips"></div>
+    <span class="spacer"></span>
+    <input class="search" id="q" type="search" placeholder="Search cards" aria-label="Search cards">
+    <button class="btn ghost" id="flipAll" type="button">Flip all</button>
+    <button class="btn primary" id="draw" type="button">Draw a card</button>
+  </div>
+</nav>
+
+<div class="wrap">
+<main>
+  <p class="count" id="count"></p>
+  <div class="grid" id="grid"></div>
+  <p class="empty" id="empty">No card matches. Clear the search or pick All.</p>
+
+  <section class="legend" id="legend" aria-label="The five stages"></section>
+</main>
+
+<footer>
+  The deck follows the four phases of Polya's list - understand the problem, devise a plan, carry out the plan, look back - plus the mindset cards from his Short Dictionary of Heuristic. Card names are Polya's own; everything else is summarised in my own words. Want the whole book on one page? <a href="how-to-solve-it-studio.html">Open the mind map</a>.<br>
+  Source: George Polya, <i>How to Solve It: A New Aspect of Mathematical Method</i>, Princeton University Press (2nd ed., 1957). Made by Phoebe Fu.<br>
+  <b>Notes, not the book.</b> These are personal study notes in my own words, not a summary or substitute for the book, and not affiliated with or endorsed by the author or publisher. Please go to the book for the full reading.
+</footer>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const PHASES = {
+  U:{name:"Understand", long:"Understand the problem", col:"var(--u)", bg:"var(--u-bg)", blurb:"Name the unknown, the data and the condition before you touch a tool."},
+  P:{name:"Plan", long:"Devise a plan", col:"var(--p)", bg:"var(--p-bg)", blurb:"Find the connection between data and unknown, usually through a problem you solved before."},
+  C:{name:"Carry out", long:"Carry out the plan", col:"var(--c)", bg:"var(--c-bg)", blurb:"Check every step. Plausible while planning, strict while executing."},
+  L:{name:"Look back", long:"Look back", col:"var(--l)", bg:"var(--l-bg)", blurb:"Check, re-derive, reuse. No problem is ever completely exhausted."},
+  M:{name:"Mindset", long:"Mindset", col:"var(--m)", bg:"var(--m-bg)", blurb:"Hope, rest, judgment and honest guessing keep the work moving."}
+};
+/* hand-drawn glyph per phase: wobbly paths, ink + violet */
+const GLYPH = {
+  U:'<svg viewBox="0 0 80 80" aria-hidden="true"><g fill="none" stroke="#1F1E3D" stroke-width="3" stroke-linecap="round"><path d="M34 14 C 50 12, 60 26, 56 40 C 52 54, 34 58, 24 50 C 12 40, 16 18, 34 14 Z" fill="#fff"/><path d="M50 52 L 68 70" stroke-width="5"/><path d="M28 34 Q 36 28 44 34" stroke="#433A8E"/></g></svg>',
+  P:'<svg viewBox="0 0 80 80" aria-hidden="true"><g fill="none" stroke="#1F1E3D" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M40 12 C 24 12, 16 26, 22 38 C 26 46, 30 48, 30 56 L 50 56 C 50 48, 54 46, 58 38 C 64 26, 56 12, 40 12 Z" fill="#fff"/><path d="M32 63 L 48 63 M34 70 L 46 70"/><path d="M40 56 L 40 40 M34 34 L 40 40 L 46 34" stroke="#433A8E"/></g></svg>',
+  C:'<svg viewBox="0 0 80 80" aria-hidden="true"><g fill="none" stroke="#1F1E3D" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M14 22 L 30 22 M14 40 L 30 40 M14 58 L 30 58"/><path d="M38 22 L 44 28 L 56 14" stroke="#433A8E"/><path d="M38 40 L 44 46 L 56 32" stroke="#433A8E"/><path d="M38 58 L 44 64 L 56 50" stroke="#433A8E"/><path d="M62 70 L 70 62"/></g></svg>',
+  L:'<svg viewBox="0 0 80 80" aria-hidden="true"><g fill="none" stroke="#1F1E3D" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M58 30 C 54 18, 34 12, 22 24 C 10 36, 16 58, 34 62 C 48 65, 60 56, 62 44" fill="#fff"/><path d="M50 30 L 60 31 L 62 20" stroke="#433A8E"/><path d="M32 40 L 38 46 L 48 34" stroke="#433A8E"/></g></svg>',
+  M:'<svg viewBox="0 0 80 80" aria-hidden="true"><g fill="none" stroke="#1F1E3D" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M40 70 C 40 56, 40 46, 41 34"/><path d="M41 44 C 28 44, 18 36, 18 22 C 32 22, 41 30, 41 44 Z" fill="#fff"/><path d="M41 36 C 52 36, 62 28, 62 16 C 50 16, 41 24, 41 36 Z" fill="#ECEDFE" stroke="#433A8E"/><path d="M28 70 Q 40 64 52 70"/></g></svg>'
+};
+const CARDS = [
+ ["U","What is the unknown?","What is the unknown? What are the data? What is the condition?","Starting any problem, and again whenever you feel lost.","Say the three parts out loud before you compute. For a proof, name the hypothesis and the conclusion instead.","Find the diagonal of a box: unknown = diagonal length; data = the three edges; condition = it is a rectangular box.","Ch 1"],
+ ["U","Is it possible to satisfy the condition?","Is the condition enough? Too much? Contradictory?","Early on, as a provisional guess about whether a solution exists.","Guess whether there is one answer, none or many. If the question is costly to settle, drop it and move on.","More linear equations than unknowns: the condition is redundant or contradictory.","Ch 5"],
+ ["U","Figures","Draw a figure.","Almost always - for geometry, and as a graph or diagram for anything else.","Sketch freehand and vary the sketch. Avoid accidental special shapes. Use heavy, light and dotted lines to show roles.","A 'general' triangle should look general: angles near 45, 60 and 75 degrees, not isosceles by accident.","Ch 5"],
+ ["U","Notation","What needs a name?","When you start writing anything down.","Pick signs that are unambiguous, easy to remember and carry meaning: a, b, c for data, x, y, z for unknowns, one alphabet per kind.","Vertex A, opposite side a, angle alpha: the letters show which belong together.","Ch 6"],
+ ["U","Separate the various parts of the condition","Can you write them down?","When the condition packs several facts into one sentence.","Split it into clauses and write each one down. Each clause becomes its own relation or locus.","Crossword clue: 'part of a machine, forward and backward' (5 letters). Clause 1: a machine part. Clause 2: reads the same reversed. Answer: rotor.","Ch 4"],
+ ["U","Definition","Go back to definitions.","When a technical term stands between you and the problem.","Replace the term by the facts that define it, then draw in the elements those facts mention. Knowing a definition is not enough - use it.","Pascal's rule: substitute the defining facts for the defined terms.","Ch 4"],
+ ["U","Problems to find, problems to prove","Find something, or prove something?","When you first classify the task.","To find: unknown, data, condition. To prove: hypothesis and conclusion. Every list question has a twin for proofs.","'Look at the unknown!' becomes 'Look at the conclusion!' for a proof.","Ch 6"],
+
+ ["P","Have you seen it before?","Have you seen the same problem in a slightly different form?","The first pass at any plan.","Search your memory. Even a 'no' starts the search. When a feature strikes you, ask whether it is familiar.","A problem about a box's diagonal 'feels like' Pythagoras - that feeling is the recall starting.","Ch 5"],
+ ["P","Do you know a related problem?","Do you know a theorem that could be useful?","When you need a plan and have none.","No problem is wholly new. The hard part is too many candidates - narrow them by the unknown, by generalising or by analogy.","Proof variant: 'Do you know a theorem that could be useful?'","Ch 5"],
+ ["P","Look at the unknown","Which familiar problem has the same unknown?","When too many - or no - related problems come to mind.","Reduce the problem to 'given ... find the X'. Recall the simplest problems with that unknown and reuse their plan.","Unknown is a length: look for a triangle it is a side of. Unknown is a point: look for two lines it lies on.","Ch 5", true],
+ ["P","Here is a problem related to yours and solved before","Could you use it? Its result? Its method?","When you already hold a solved problem that looks related.","Try its result first, then its method. If neither fits, add an auxiliary element that makes it usable.","You know Pythagoras; the box has no right triangle yet - draw one in, and the old theorem applies.","Ch 5"],
+ ["P","Auxiliary elements","What could you add to make a known result usable?","When a related problem needs something your figure lacks.","Add a line, a new unknown or a helper theorem - always with a reason. Prefer simple, familiar elements that keep the symmetry.","A tricky line with no visible motive solves the problem but teaches nothing.","Ch 4"],
+ ["P","Auxiliary problem","Is there a side problem that would get you around the wall?","When the original looks insoluble.","Solve another problem as a means, not an end. Weigh the profit (its result or method) against the risk (time lost).","Be the man who walks around the obstacle, not the insect that keeps hitting the windowpane.","Ch 4"],
+ ["P","Analogy","Is there a simpler problem that works the same way?","When the problem is hard and a simpler cousin exists - plane for solid, triangle for tetrahedron.","Solve the simpler one. Then copy its method step by step, or use its result, or both.","Centre of gravity of a tetrahedron: first do the triangle, then repeat the same slicing in 3D.","Ch 4"],
+ ["P","Generalization","Would a broader problem be easier?","When the special case hides what really matters.","Pass to a wider set of objects, or replace numbers by letters so you can vary and check them.","A bisection problem about an octahedron becomes trivial once stated for any solid with a centre of symmetry.","Ch 5"],
+ ["P","Specialization","What happens in the simplest case? The extreme case?","To test a claim, or when the general case has too much variety.","Try the simplest case, then a wider family, then the limits. One counter-example refutes a general claim.","Polya's reshaped saying: prospective exceptions test the rule.","Ch 7"],
+ ["P","Decomposing and recombining","Break it apart - then rebuild a nearer problem.","After you understand the whole, never before.","Split into unknown, data and condition. Rebuild: first keep the unknown, then keep the data, change both only if forced.","Starting on details before seeing the whole is, in Polya's words, a foolish and bad habit.","Ch 4"],
+ ["P","Variation of the problem","Could you restate the problem? Still differently?","When progress stalls and your interest starts to fade.","Look for the accessible side of the fortress: change the data, restate it, transform it. A failed variation can be modified into one that works.","Let a given length shrink to zero and see what the answer must become.","Ch 7"],
+ ["P","Working backwards","Picture it solved. What came just before?","When working forwards from the data keeps failing.","Assume the goal reached. Ask from what step you could get there, and repeat until you reach something already known. Then do it in reverse.","Get exactly 6 quarts with a 4-quart and a 9-quart pail: start from 6 in the big pail and work back.","Ch 7"],
+ ["P","Pappus","Analysis backwards, synthesis forwards.","For constructions and proofs with no visible forward path.","Analysis: assume it done and chain back to the known. Synthesis: retrace the chain forwards as the real solution - valid only if every step reverses.","Pappus described this around A.D. 300; it is the oldest move in the deck.","Ch 6"],
+ ["P","Inventor's paradox","Would a bolder claim be easier to prove?","When a vague or narrow claim will not yield.","Try a more general or more precise statement. It often exposes the structure - such as a step from n to n + 1 - that the weak claim hides.","'The sum of the first n cubes is a square' resists; 'it is the square of 1 + 2 + ... + n' can be proved.","Ch 5"],
+ ["P","Examine your guess","What do you suspect - and is it true?","When you have a hunch and no proof.","Say the guess out loud and precisely, turning a problem to find into a problem to prove. Then test or prove a weaker part.","Guess: of all four-sided shapes with a fixed perimeter, the square has the most area. Check rectangles first.","Ch 5"],
+ ["P","Could you derive something useful from the data?","Can you build the bridge from the other bank?","When starting from the unknown has stalled.","Work forward from the data toward a stepping stone that is both reachable and useful.","Related prompt: could you solve a part of the problem?","Ch 4"],
+ ["P","Did you use all the data?","Where is each datum - each clause - used?","When stuck mid-solution, and when checking a proof.","Find the datum your current work ignores and bring it in. An essential clause the proof never uses means the proof is wrong.","Only perfectly stated problems need every datum; real-world problems need the data that matter.","Ch 5"],
+ ["P","Induction and mathematical induction","Spot the pattern, then prove the step to n + 1.","For any claim about all whole numbers.","Observe cases like a naturalist, conjecture a law, then prove it by passing from n to n + 1.","1 + 8 + 27 + 64 = 100: the cubes sum to a square. Test more cases, sharpen the guess, prove it.","Ch 5"],
+ ["P","Lemma","What helper fact would make this easy?","When you can see that B would prove A, but B is not yet proved.","Assume B for now, finish the main argument, then come back and prove B.","A lemma is an auxiliary theorem - a promissory note you must pay later.","Ch 5"],
+ ["P","Setting up equations","Can you translate each clause into symbols?","Word problems.","Split the condition into clauses; translate each one. Polya's tip: words on the left half of the page, symbols on the right.","Newton compared it to translating from one language into another.","Ch 6"],
+ ["P","If you cannot solve the proposed problem","Can you invent a more accessible related problem?","Whenever the direct attack fails.","Do not just remember a related problem - invent one: more general, more special, analogous, or a part of the original.","Solve the version with one condition dropped, then add the condition back.","Ch 5"],
+
+ ["C","Carrying out","Can you see clearly that the step is correct?","Every time you execute a plan.","Check each step: first see it is right, then prove it is right. Check the big steps before the small ones.","Plausible reasoning built the plan; only strict reasoning is allowed to carry it out.","Ch 4"],
+ ["C","Reductio ad absurdum and indirect proof","Assume the opposite - does it break?","When a direct route will not come.","Derive an absurdity from the assumption, or refute the opposite claim. Then try to rewrite the argument directly.","Great for discovery, awkward for explaining - readers should not have to carry a false assumption.","Ch 6"],
+ ["C","Heuristic reasoning","Am I guessing or proving right now?","Always - keep the two apart.","Use plausible reasoning as scaffolding to find the solution. Never present it as the proof.","Mixing the two harms the reader; selling a guess as a proof is worse.","Ch 5"],
+
+ ["L","Can you check the result?","Does the answer make sense?","The moment you have an answer.","Test numbers against common sense. Test formulas with special cases, units and symmetry. Recheck the argument in a different order.","A boat 16,130 feet long, or a grandfather aged 8 - the answer itself is the alarm.","Ch 4"],
+ ["L","Test by dimension","Do the units match?","For any formula - yours, recalled, or guessed.","Every term of a sum needs the same units; units multiply in products. A mismatch is an error.","4 pi r^2 is an area; 4 pi r^3 / 3 is a volume. Mixing them up fails the test at once.","Ch 7"],
+ ["L","Symmetry","Is a symmetric problem getting a symmetric answer?","When the problem treats some parts alike.","Treat symmetrically what is symmetrical. An answer that favours one of two interchangeable parts is wrong.","If a and b play the same role, swapping them must leave the answer unchanged.","Ch 7"],
+ ["L","Can you derive the result differently?","Can you see it at a glance?","After you have one solution.","Reinterpret the result piece by piece until it appears in a new light and suggests a shorter path.","Two proofs are better than one.","Ch 4"],
+ ["L","Can you use the result?","What else does this unlock?","After every success.","Exploit your success: generalise it, specialise it, swap the unknown with a datum, reuse the method elsewhere.","A method is a device you use twice.","Ch 4"],
+ ["L","Corollary","What follows almost for free?","Right after proving something.","Re-examine what you just found; easy consequences are tips waiting to be collected.","Polya's image: a gratuity left by the theorem you just proved.","Ch 4"],
+
+ ["M","Signs of progress","Am I getting closer?","Mid-plan, to decide whether to push on or turn back.","One more datum used, one more clause satisfied, an analogy appearing - each is a sign. Trust it, but keep your eyes open.","Columbus's crew watched birds, reeds and floating branches before they ever sighted land.","Ch 7"],
+ ["M","Heuristic syllogism","This fits - so it is more credible. Not proved.","When weighing evidence that cannot prove anything.","If A implies B and B turns out true, A becomes more credible. The direction is clear; the size is not, and new facts can reverse it.","Compare: if B turns out false, A is false - that one is a proof.","Ch 7"],
+ ["M","Progress and achievement","Have you made any progress? What was the essential achievement?","When you pause, and when you finish.","Progress is mobilising what you know and organising it into an argument. Name what actually moved you forward.","The list sorts itself by purpose: recall, organise, find what is missing, vary, foresee.","Ch 6"],
+ ["M","Bright idea","Did the picture just reorganise itself?","When an insight arrives - and while waiting for one.","A bright idea is a sudden change of outlook. It rarely comes without hard work beforehand; capture it and then check it.","Aristotle called the gift 'sagacity': hitting on the essential link in no time.","Ch 4"],
+ ["M","Subconscious work","Have you earned a night's sleep on it?","After a long, focused session with no breakthrough.","Work with real tension, settle at least one point, then rest. The problem often returns clarified.","Take counsel of your pillow.","Ch 7"],
+ ["M","Determination, hope, success","What small win can you get next?","When motivation sags.","Determination rises and falls with hope. Feed it with small successes - solve a related problem first.","If you cannot solve the proposed problem, try to solve first some related problem.","Ch 4"],
+ ["M","Pedantry and mastery","Am I using the rule - or obeying it?","Whenever you follow a checklist, this one included.","Pedantry applies a rule to the letter; mastery applies it with judgment. Never fire list questions indiscriminately.","Always use your own brains first.","Ch 6"],
+ ["M","Practical problems","Which data could change the answer appreciably?","Real-world problems with fuzzy edges.","Same method, messier parts: many unknowns, conflicting conditions, endless data. Use the data that matter, then stop collecting.","Designing a dam: power, irrigation, floods, shipping, fish, scenery and cost all pull different ways.","Ch 6"],
+ ["M","Wisdom of proverbs","Think on the end before you begin.","When you want a plain-language reminder of the method.","Folk sayings carry the same heuristics: plan backwards, keep options, check twice.","Try all the keys in the bunch. Have two strings to your bow. Second thoughts are best.","Ch 7"],
+ ["M","Routine problem","Is this a routine problem - or am I treating it like one?","When choosing what to practise or teach.","Some routine problems are needed; a diet of only routine problems is a cookbook, not thinking.","Solving x^2 - 3x + 2 = 0 right after learning the general formula is routine.","Ch 6"],
+ ["M","Diagnosis","Which phase did it go wrong in?","After a failed attempt - yours or someone else's.","Describe the failure by phase: did not understand, no plan, careless steps, or never checked the result.","Rushing into calculation with no plan is the most common fault.","Ch 4"]
+];
+
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const grid = document.getElementById("grid");
+let filter = "ALL", query = "";
+
+CARDS.forEach((c, i) => {
+  const [ph, name, ask, when, how, ex, ch, star] = c; const P = PHASES[ph]; const n = String(i + 1).padStart(2, "0");
+  const b = document.createElement("div");
+  b.setAttribute("role", "button"); b.tabIndex = 0; b.className = "card" + (star ? " star" : ""); b.dataset.ph = ph; b.dataset.i = i;
+  b.setAttribute("aria-label", name + ". " + ask + " Press to flip.");
+  b.innerHTML =
+    '<div class="inner">' +
+      '<div class="face front">' +
+        '<div class="band" style="background:' + P.bg + ';border-bottom:3px solid ' + P.col + '">' + GLYPH[ph] +
+          '<span class="pill">' + P.name + '</span><span class="num">#' + n + '</span></div>' +
+        '<div class="body"><h2 class="name">' + esc(name) + '</h2><p class="ask">' + esc(ask) + '</p>' +
+        '<div class="hint"><span>tap to flip</span><span>' + ch + '</span></div></div>' +
+      '</div>' +
+      '<div class="face back" aria-hidden="true" style="border-top:4px solid ' + P.col + '">' +
+        '<dl>' +
+        '<dt>Use it when</dt><dd>' + esc(when) + '</dd>' +
+        '<dt>How</dt><dd>' + esc(how) + '</dd>' +
+        '<dt>Example</dt><dd class="ex">' + esc(ex) + '</dd></dl>' +
+        '<div class="foot"><span class="fname" title="' + esc(name) + '">#' + n + ' ' + esc(name) + '</span><span class="copy" role="button" tabindex="0" data-copy="' + i + '">Copy</span></div>' +
+      '</div>' +
+    '</div>';
+  b.addEventListener("click", e => {
+    const cp = e.target.closest("[data-copy]"); if (cp) { e.stopPropagation(); copyCard(+cp.dataset.copy); return; }
+    flip(b);
+  });
+  b.addEventListener("keydown", e => { if (e.key !== "Enter" && e.key !== " ") return; e.preventDefault(); const cp = e.target.closest("[data-copy]"); if (cp) copyCard(+cp.dataset.copy); else if (e.target === b) flip(b); });
+  grid.appendChild(b);
+});
+
+function flip(card, force) {
+  const on = force === undefined ? !card.classList.contains("flipped") : force;
+  card.classList.toggle("flipped", on);
+  card.querySelector(".front").setAttribute("aria-hidden", on ? "true" : "false");
+  card.querySelector(".back").setAttribute("aria-hidden", on ? "false" : "true");
+}
+function visible() { return [...grid.children].filter(c => !c.hidden); }
+function apply() {
+  const q = query.toLowerCase();
+  let shown = 0;
+  [...grid.children].forEach(card => {
+    const c = CARDS[+card.dataset.i];
+    const ok = (filter === "ALL" || c[0] === filter) && (!q || c.slice(1, 6).join(" ").toLowerCase().includes(q));
+    card.hidden = !ok; if (ok) shown++;
+  });
+  document.getElementById("count").textContent = shown + " of " + CARDS.length + " cards" + (filter !== "ALL" ? " - " + PHASES[filter].long : "");
+  document.getElementById("empty").style.display = shown ? "none" : "block";
+}
+
+const chips = document.getElementById("chips");
+[["ALL", "All", null]].concat(Object.keys(PHASES).map(k => [k, PHASES[k].name, PHASES[k].col])).forEach(([k, label, col]) => {
+  const n = k === "ALL" ? CARDS.length : CARDS.filter(c => c[0] === k).length;
+  const b = document.createElement("button"); b.type = "button"; b.className = "chip"; b.setAttribute("aria-pressed", k === "ALL" ? "true" : "false");
+  b.innerHTML = (col ? '<span class="dot" style="background:' + col + '"></span>' : "") + label; b.setAttribute("aria-label", label + ", " + n + " cards"); b.title = n + " cards";
+  b.onclick = () => { filter = k; chips.querySelectorAll(".chip").forEach(x => x.setAttribute("aria-pressed", x === b ? "true" : "false")); apply(); };
+  chips.appendChild(b);
+});
+document.getElementById("q").addEventListener("input", e => { query = e.target.value.trim(); apply(); });
+
+let allFlipped = false;
+document.getElementById("flipAll").onclick = e => { allFlipped = !allFlipped; visible().forEach(c => flip(c, allFlipped)); e.target.textContent = allFlipped ? "Show fronts" : "Flip all"; };
+
+let lastDrawn = null;
+document.getElementById("draw").onclick = () => {
+  const pool = visible().filter(c => c !== lastDrawn); if (!pool.length) return;
+  const card = pool[Math.floor(Math.random() * pool.length)];
+  grid.querySelectorAll(".drawn").forEach(c => c.classList.remove("drawn"));
+  card.classList.add("drawn"); lastDrawn = card;
+  card.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "center" });
+  flip(card, false); setTimeout(() => flip(card, true), 450); card.focus({ preventScroll: true });
+};
+
+function copyCard(i) {
+  const [ph, name, ask, when, how, ex] = CARDS[i];
+  const text = "Heuristic #" + (i + 1) + " from Polya's How to Solve It: " + name + "\n\nAsk yourself: " + ask + "\n\nUse it when: " + when + "\nHow: " + how + "\nExample: " + ex;
+  const done = () => toast("Card copied - paste it anywhere");
+  if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(done, () => fallback(text, done));
+  else fallback(text, done);
+}
+function fallback(text, done) { const t = document.createElement("textarea"); t.value = text; t.style.position = "fixed"; t.style.opacity = "0"; document.body.appendChild(t); t.select(); try { document.execCommand("copy"); done(); } catch (e) { toast("Copy failed - select the text instead"); } t.remove(); }
+let tt; function toast(m) { const el = document.getElementById("toast"); el.textContent = m; el.classList.add("on"); clearTimeout(tt); tt = setTimeout(() => el.classList.remove("on"), 1800); }
+
+document.getElementById("legend").innerHTML = Object.keys(PHASES).map(k => '<div style="background:' + PHASES[k].bg + ';border-left:4px solid ' + PHASES[k].col + '"><b>' + PHASES[k].long + '</b>' + PHASES[k].blurb + '</div>').join("");
+apply();
+</script>
+</body>
+</html>
