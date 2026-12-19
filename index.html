@@ -38,6 +38,10 @@ h1{font:600 46px/1.1 var(--head);margin:0 0 16px;letter-spacing:-.5px}
 .chips li{font-size:12.5px;padding:4px 11px;border-radius:999px;background:var(--mist);border:1px solid var(--hair)}
 .chips li.g{background:#FFFFFF;border-color:var(--sky)}
 .acts{display:flex;gap:10px;flex-wrap:wrap}
+.readit{font-size:12.5px;color:var(--muted);margin:12px 0 0}
+.notice{font-size:14px;color:var(--muted);background:var(--mist);border-left:3px solid var(--main);border-radius:8px;padding:10px 14px;margin:0 0 22px;max-width:34em}
+.notice b{color:var(--ink)}
+.legal{flex-basis:100%;font-size:12.5px;line-height:1.5}
 .btn{font:600 14px var(--body);text-decoration:none;padding:10px 18px;border-radius:999px;border:1.5px solid var(--main)}
 .btn.p{background:var(--main);color:#FFFFFF}
 .btn.s{background:#FFFFFF;color:var(--main)}
@@ -62,6 +66,7 @@ footer{border-top:1px solid var(--hair);padding:22px 0 40px;color:var(--muted);f
   <p class="kicker">a shelf of thinking, mapped</p>
   <h1>Book Visuals with Phoebe</h1>
   <p class="lede">Big books turned into one argument map each. Open a studio to fold, zoom, rearrange and annotate the ideas in four different views.</p>
+  <p class="notice"><b>Notes, not the books.</b> These are Phoebe's personal notes, shaped by real problems she is facing and her own ideas and reflections. Please go to each book for the full reading.</p>
   <ul class="stats"><li><b>3</b><span>books mapped</span></li><li><b>182</b><span>topics to explore</span></li><li><b>4</b><span>ways to look at each</span></li></ul>
  </div>
  <svg class="pipe" viewBox="0 0 640 170" role="img" aria-label="How each page is made: a book is skimmed, its argument is mapped into one outline, and the outline becomes an explorable studio with four views.">
@@ -90,7 +95,40 @@ footer{border-top:1px solid var(--hair);padding:22px 0 40px;color:var(--muted);f
 </header>
 <div class="bar"><h2>The shelf</h2><input id="q" type="search" placeholder="Search books and topics" aria-label="Search books and topics"></div>
 <main class="shelf" id="shelf">
-<article class="book" data-q="how to solve it a new aspect of mathematical method - george polya (1945, 2nd ed. 1957) the plan almost always comes from a problem you have already solved: look at the unknown and find one with the same unknown. understand the problem devise a plan carry out the plan look back plan-finding moves plausible reasoning helping someone solve attitude">
+<article class="book" data-q="selected works of mao zedong selected works of mao zedong, vols 1-7 (jinghuo edition), 1925-1976 one method runs through all seven volumes: investigate the concrete case, find the principal contradiction, act on it, then test the result in practice. who are our friends, who are our enemies red bases in the countryside on practice and on contradiction strategy of a weaker army new democracy and the yan&#x27;an rectification from civil war to the new state building a socialist state great leap and the lushan turn cultural revolution and the opening to the us">
+ <div class="spine"><span>Selected Works of Mao Zedong</span></div>
+ <div class="body">
+  <div>
+   <h3>Selected Works of Mao Zedong</h3>
+   <p class="sub">Selected Works of Mao Zedong, Vols 1-7 (Jinghuo edition), 1925-1976</p>
+   <p class="aha"><em>the big idea</em>One method runs through all seven volumes: investigate the concrete case, find the principal contradiction, act on it, then test the result in practice.</p>
+   <ul class="chips"><li>9 branches</li><li>65 topics</li><li class="g">Winning power 1925-1949</li><li class="g">The method</li><li class="g">Ruling 1949-1976</li></ul>
+   <div class="acts"><a class="btn p" href="books/mao-selected-works/mao-selected-works-studio.html">Open the studio <small>(0.1 MB)</small></a><a class="btn s" href="books/mao-selected-works/mao-selected-works.xmind" download>Download .xmind</a></div>
+   <p class="readit">My notes on this book, not the book itself. Read the original for the full text.</p>
+  </div>
+  <div class="right"><svg class="sketch" viewBox="0 0 620 170" role="img" aria-label="The method that runs through the book: investigate the concrete case, find the principal contradiction, act through the masses, test in practice, and loop back.">
+  <g fill="none" stroke="#1F1E3D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M14 38 Q12 24 26 23 L120 21 Q134 22 133 36 L134 78 Q133 92 119 91 L27 93 Q13 92 14 78 Z" fill="#A6D3FA"/>
+    <path d="M168 37 Q167 23 181 22 L275 23 Q288 24 288 37 L287 79 Q286 92 273 92 L182 91 Q168 91 168 78 Z" stroke="#433A8E" stroke-width="2.4"/>
+    <path d="M323 36 Q322 22 336 22 L431 21 Q444 22 444 36 L445 78 Q444 92 430 92 L337 93 Q323 92 323 79 Z"/>
+    <path d="M478 36 Q478 23 492 22 L592 23 Q606 23 606 37 L605 79 Q605 92 591 92 L493 92 Q478 91 478 78 Z" fill="#F5D3E6"/>
+    <path d="M137 57 Q150 54 163 57 M156 51 L164 57 L156 63"/>
+    <path d="M292 57 Q305 60 318 57 M311 51 L319 57 L311 63"/>
+    <path d="M448 57 Q461 54 474 57 M467 51 L475 57 L467 63"/>
+    <path d="M542 96 C 540 140, 330 142, 74 138 C 60 136, 70 110, 74 98" stroke="#433A8E" stroke-width="2.2"/>
+    <path d="M67 106 L74 96 L80 107" stroke="#433A8E" stroke-width="2.2"/>
+    <circle cx="228" cy="57" r="44" stroke="#433A8E" stroke-width="1.2" stroke-dasharray="3 5"/>
+  </g>
+  <g font-family="Caveat, 'Bradley Hand', 'Comic Sans MS', cursive" fill="#1F1E3D" text-anchor="middle" font-size="16">
+    <text x="74" y="52">Investigate</text><text x="74" y="74">the real case</text>
+    <text x="228" y="52" fill="#433A8E">Find the main</text><text x="228" y="74" fill="#433A8E">contradiction</text>
+    <text x="384" y="52">Act through</text><text x="384" y="74">the masses</text>
+    <text x="542" y="52">Test it</text><text x="542" y="74">in practice</text>
+    <text x="310" y="162" font-size="17" fill="#6B6A85">loop back - theory gets corrected by the next round of practice</text>
+  </g>
+</svg><ul class="branches"><li><i>1925-27</i>Who are our friends, who are our enemies</li><li><i>1928-34</i>Red bases in the countryside</li><li><i>1937</i>On Practice and On Contradiction</li><li><i>1936-38</i>Strategy of a weaker army</li><li><i>1939-45</i>New Democracy and the Yan&#x27;an rectification</li><li><i>1945-49</i>From civil war to the new state</li><li><i>1949-57</i>Building a socialist state</li><li><i>1958-65</i>Great Leap and the Lushan turn</li><li><i>1966-76</i>Cultural Revolution and the opening to the US</li></ul></div>
+ </div>
+</article><article class="book" data-q="how to solve it a new aspect of mathematical method - george polya (1945, 2nd ed. 1957) the plan almost always comes from a problem you have already solved: look at the unknown and find one with the same unknown. understand the problem devise a plan carry out the plan look back plan-finding moves plausible reasoning helping someone solve attitude">
  <div class="spine"><span>How to Solve It</span></div>
  <div class="body">
   <div>
@@ -99,6 +137,7 @@ footer{border-top:1px solid var(--hair);padding:22px 0 40px;color:var(--muted);f
    <p class="aha"><em>the big idea</em>The plan almost always comes from a problem you have already solved: look at the unknown and find one with the same unknown.</p>
    <ul class="chips"><li>8 branches</li><li>52 topics</li><li class="g">The four phases</li><li class="g">The toolbox</li><li class="g">Coaching and attitude</li></ul>
    <div class="acts"><a class="btn p" href="books/how-to-solve-it/how-to-solve-it-studio.html">Open the studio <small>(0.1 MB)</small></a><a class="btn s" href="books/how-to-solve-it/how-to-solve-it.xmind" download>Download .xmind</a></div>
+   <p class="readit">My notes on this book, not the book itself. Read the original for the full text.</p>
   </div>
   <div class="right"><svg class="sketch" viewBox="0 0 640 190" role="img" aria-label="How Polya's method works: understand the problem, devise a plan, carry it out, look back. Looking back fills a store of solved problems, and that store is where the next plan comes from. When stuck on the plan, detour through a related problem.">
   <g fill="none" stroke="#1F1E3D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -135,6 +174,7 @@ footer{border-top:1px solid var(--hair);padding:22px 0 40px;color:var(--muted);f
    <p class="aha"><em>the big idea</em>At every turn humanity has three options: confine AI, partner with it, or defer to it.</p>
    <ul class="chips"><li>7 branches</li><li>65 topics</li><li class="g">What AI is</li><li class="g">AI and power</li><li class="g">AI and us</li></ul>
    <div class="acts"><a class="btn p" href="books/age-of-ai/age-of-ai-studio.html">Open the studio <small>(0.1 MB)</small></a><a class="btn s" href="books/age-of-ai/age-of-ai.xmind" download>Download .xmind</a></div>
+   <p class="readit">My notes on this book, not the book itself. Read the original for the full text.</p>
   </div>
   <div class="right"><svg class="sketch" viewBox="0 0 620 150" role="img" aria-label="How the book says AI work happens: a human sets the goal, the AI trains on data, the AI finds patterns humans cannot see, and a human must judge what to do with them.">
   <g fill="none" stroke="#1F1E3D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -157,44 +197,12 @@ footer{border-top:1px solid var(--hair);padding:22px 0 40px;color:var(--muted);f
   </g>
 </svg><ul class="branches"><li><i>Now</i>Where We Are</li><li><i>Plato to Kant</i>How We Got Here</li><li><i>1950 - 2021</i>From Turing to Today</li><li><i>Platforms</i>Global Network Platforms</li><li><i>Security</i>Security and World Order</li><li><i>Identity</i>AI and Human Identity</li><li><i>Next</i>AI and the Future</li></ul></div>
  </div>
-</article><article class="book" data-q="selected works of mao zedong selected works of mao zedong, vols 1-7 (jinghuo edition), 1925-1976 one method runs through all seven volumes: investigate the concrete case, find the principal contradiction, act on it, then test the result in practice. who are our friends, who are our enemies red bases in the countryside on practice and on contradiction strategy of a weaker army new democracy and the yan&#x27;an rectification from civil war to the new state building a socialist state great leap and the lushan turn cultural revolution and the opening to the us">
- <div class="spine"><span>Selected Works of Mao Zedong</span></div>
- <div class="body">
-  <div>
-   <h3>Selected Works of Mao Zedong</h3>
-   <p class="sub">Selected Works of Mao Zedong, Vols 1-7 (Jinghuo edition), 1925-1976</p>
-   <p class="aha"><em>the big idea</em>One method runs through all seven volumes: investigate the concrete case, find the principal contradiction, act on it, then test the result in practice.</p>
-   <ul class="chips"><li>9 branches</li><li>65 topics</li><li class="g">Winning power 1925-1949</li><li class="g">The method</li><li class="g">Ruling 1949-1976</li></ul>
-   <div class="acts"><a class="btn p" href="books/mao-selected-works/mao-selected-works-studio.html">Open the studio <small>(0.1 MB)</small></a><a class="btn s" href="books/mao-selected-works/mao-selected-works.xmind" download>Download .xmind</a></div>
-  </div>
-  <div class="right"><svg class="sketch" viewBox="0 0 620 170" role="img" aria-label="The method that runs through the book: investigate the concrete case, find the principal contradiction, act through the masses, test in practice, and loop back.">
-  <g fill="none" stroke="#1F1E3D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M14 38 Q12 24 26 23 L120 21 Q134 22 133 36 L134 78 Q133 92 119 91 L27 93 Q13 92 14 78 Z" fill="#A6D3FA"/>
-    <path d="M168 37 Q167 23 181 22 L275 23 Q288 24 288 37 L287 79 Q286 92 273 92 L182 91 Q168 91 168 78 Z" stroke="#433A8E" stroke-width="2.4"/>
-    <path d="M323 36 Q322 22 336 22 L431 21 Q444 22 444 36 L445 78 Q444 92 430 92 L337 93 Q323 92 323 79 Z"/>
-    <path d="M478 36 Q478 23 492 22 L592 23 Q606 23 606 37 L605 79 Q605 92 591 92 L493 92 Q478 91 478 78 Z" fill="#F5D3E6"/>
-    <path d="M137 57 Q150 54 163 57 M156 51 L164 57 L156 63"/>
-    <path d="M292 57 Q305 60 318 57 M311 51 L319 57 L311 63"/>
-    <path d="M448 57 Q461 54 474 57 M467 51 L475 57 L467 63"/>
-    <path d="M542 96 C 540 140, 330 142, 74 138 C 60 136, 70 110, 74 98" stroke="#433A8E" stroke-width="2.2"/>
-    <path d="M67 106 L74 96 L80 107" stroke="#433A8E" stroke-width="2.2"/>
-    <circle cx="228" cy="57" r="44" stroke="#433A8E" stroke-width="1.2" stroke-dasharray="3 5"/>
-  </g>
-  <g font-family="Caveat, 'Bradley Hand', 'Comic Sans MS', cursive" fill="#1F1E3D" text-anchor="middle" font-size="16">
-    <text x="74" y="52">Investigate</text><text x="74" y="74">the real case</text>
-    <text x="228" y="52" fill="#433A8E">Find the main</text><text x="228" y="74" fill="#433A8E">contradiction</text>
-    <text x="384" y="52">Act through</text><text x="384" y="74">the masses</text>
-    <text x="542" y="52">Test it</text><text x="542" y="74">in practice</text>
-    <text x="310" y="162" font-size="17" fill="#6B6A85">loop back - theory gets corrected by the next round of practice</text>
-  </g>
-</svg><ul class="branches"><li><i>1925-27</i>Who are our friends, who are our enemies</li><li><i>1928-34</i>Red bases in the countryside</li><li><i>1937</i>On Practice and On Contradiction</li><li><i>1936-38</i>Strategy of a weaker army</li><li><i>1939-45</i>New Democracy and the Yan&#x27;an rectification</li><li><i>1945-49</i>From civil war to the new state</li><li><i>1949-57</i>Building a socialist state</li><li><i>1958-65</i>Great Leap and the Lushan turn</li><li><i>1966-76</i>Cultural Revolution and the opening to the US</li></ul></div>
- </div>
 </article>
 </main>
 <p class="empty" id="empty">No book matches that search.</p>
 <div class="bar"><h2>Inside every studio</h2></div>
 <section class="views"><div><b>Mind map</b><span>fold, zoom, edit</span></div><div><b>Cards</b><span>lists, steps, cycles</span></div><div><b>Timeline</b><span>the arc in order</span></div><div><b>Outline</b><span>plain text</span></div></section>
-<footer><span>Made by Phoebe Fu. Every map is written in my own words; open a studio and edit it, then Save HTML to keep your copy.</span><a href="https://phoebefu6.github.io/">More from Phoebe</a></footer>
+<footer><span>Made by Phoebe Fu. Every map is written in my own words; open a studio and edit it, then Save HTML to keep your copy.</span><span class="legal">Disclaimer: these are personal study notes based on Phoebe's own notes and on real problems she is facing, with her own ideas and reflections. They are not a summary or substitute for any book and are not affiliated with or endorsed by any author or publisher. All rights in the original works belong to their authors and publishers; any original terms shown are short references for study. Please go to the book for the full reading.</span><a href="https://phoebefu6.github.io/">More from Phoebe</a></footer>
 </div>
 <script>
 const q=document.getElementById('q'),books=[...document.querySelectorAll('.book')],empty=document.getElementById('empty');

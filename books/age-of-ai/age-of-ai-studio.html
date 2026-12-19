@@ -33,6 +33,9 @@ select, input[type=text], input[type=search] { border:1px solid var(--hair); bor
 .seg button.on { background:var(--paper); color:var(--main); box-shadow:0 0 0 1px var(--hair); }
 .grow { flex:1; }
 .zoomv { min-width:44px; text-align:center; color:var(--muted); font-size:12px; font-variant-numeric:tabular-nums; }
+.disclaimer { flex:0 0 auto; padding:5px 18px; font-size:11.5px; line-height:1.4; color:var(--muted); background:var(--mist); border-bottom:1px solid var(--hair); }
+.disclaimer b { color:var(--ink); font-weight:600; }
+@media print { .disclaimer { display:block !important; } }
 .idea { display:flex; gap:18px; align-items:center; padding:10px 18px; border-bottom:1px solid var(--hair); background:var(--paper); }
 .idea.hide { display:none; }
 .idea .txt { flex:1; min-width:240px; }
@@ -152,6 +155,7 @@ select, input[type=text], input[type=search] { border:1px solid var(--hair); bor
   </div>
   <div class="sketch" id="sketch"></div>
 </div>
+<div class="disclaimer" id="disclaimer"><b>Notes, not the book.</b> Phoebe Fu's personal notes, shaped by real problems she is facing and her own ideas and reflections. Not endorsed by the author or publisher. Please read the book itself for the full text.</div>
 <div class="main">
   <div class="stage" id="stage">
     <svg class="board" id="board" xmlns="http://www.w3.org/2000/svg"><g id="vp"></g></svg>
@@ -718,6 +722,8 @@ function renderPanel() {
 function renderDocPanel() {
   h("h3", null, panel, "Document");
   const p = h("p", "hint", panel); p.textContent = "Source: " + ((DATA.meta && DATA.meta.source) || "unknown") + ". Save as HTML downloads a new copy with every edit kept.";
+  h("h3", null, panel, "About these notes");
+  h("p", "hint", panel, "These are Phoebe Fu's personal study notes, written in her own words and shaped by real problems she is facing, with her own ideas and reflections. They are not a summary or substitute for the book and are not affiliated with or endorsed by its author or publisher. All rights in the original work belong to its author(s) and publisher; any original terms shown are short references for study. Please read the book itself for the full text and context.");
 }
 
 /* ---------- header ---------- */
