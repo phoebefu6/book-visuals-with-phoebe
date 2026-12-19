@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Book Visuals with Phoebe</title>
+<meta name="description" content="Big books turned into one argument map each. Open a studio to fold, zoom, rearrange and annotate the ideas in six different views.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=Inter:wght@400;500;600&family=Poppins:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#FFFFFF;--mist:#F5F5FA;--hair:#E6E6EF;--main:#433A8E;--ink:#1F1E3D;--muted:#6B6A85;--tint:#E3E4FD;--sky:#A6D3FA;--petal:#F5D3E6;
+--head:Poppins,'Helvetica Neue',Arial,sans-serif;--body:Inter,'Helvetica Neue',Arial,sans-serif;--hand:Caveat,'Bradley Hand','Comic Sans MS',cursive}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.55 var(--body);border-top:6px solid var(--main)}
+a{color:var(--main)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 32px}
+header.hero{display:grid;grid-template-columns:1fr 1.15fr;gap:40px;align-items:center;padding:56px 0 36px}
+.kicker{font:500 26px var(--hand);color:var(--main);margin:0 0 4px}
+h1{font:600 46px/1.1 var(--head);margin:0 0 16px;letter-spacing:-.5px}
+.lede{font-size:18px;color:var(--muted);margin:0 0 20px;max-width:30em}
+.pipe{width:100%;height:auto}
+.stats{display:flex;gap:28px;margin:0;padding:0;list-style:none}
+.stats b{display:block;font:600 30px var(--head);color:var(--main)}
+.stats span{font-size:13px;color:var(--muted)}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:16px;border-top:1px solid var(--hair);padding:22px 0 8px}
+.bar h2{font:600 22px var(--head);margin:0}
+.bar input{font:400 15px var(--body);padding:9px 14px;border:1.5px solid var(--hair);border-radius:999px;width:260px;color:var(--ink)}
+.bar input:focus{outline:none;border-color:var(--main)}
+.shelf{display:flex;flex-direction:column;gap:28px;padding:16px 0 40px}
+.book{display:grid;grid-template-columns:64px 1fr;border:1.5px solid var(--hair);border-radius:18px;overflow:hidden;background:var(--paper)}
+.spine{background:var(--main);color:#FFFFFF;display:flex;align-items:center;justify-content:center;padding:18px 0}
+.spine span{writing-mode:vertical-rl;transform:rotate(180deg);font:600 14px var(--head);letter-spacing:2px;text-transform:uppercase;white-space:nowrap;overflow:hidden;max-height:340px}
+.book:nth-child(3n+2) .spine{background:#5B7FC7}
+.book:nth-child(3n+3) .spine{background:#8E6FB8}
+.body{min-width:0;padding:26px 30px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 32px}
+.body h3{font:600 26px/1.2 var(--head);margin:0 0 4px}
+.sub{color:var(--muted);font-size:14px;margin:0 0 14px}
+.aha{background:var(--tint);border-radius:14px;padding:14px 18px;margin:0 0 16px;font-size:15.5px}
+.aha em{font:500 22px var(--hand);color:var(--main);font-style:normal;display:block;line-height:1}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px;padding:0;list-style:none}
+.chips li{font-size:12.5px;padding:4px 11px;border-radius:999px;background:var(--mist);border:1px solid var(--hair)}
+.chips li.g{background:#FFFFFF;border-color:var(--sky)}
+.acts{display:flex;gap:10px;flex-wrap:wrap}
+.btn{font:600 14px var(--body);text-decoration:none;padding:10px 18px;border-radius:999px;border:1.5px solid var(--main)}
+.btn.p{background:var(--main);color:#FFFFFF}
+.btn.s{background:#FFFFFF;color:var(--main)}
+.btn small{font-weight:400;opacity:.8}
+.right{display:flex;flex-direction:column;gap:14px}
+.right .sketch{width:100%;height:auto;border:1px dashed var(--hair);border-radius:14px;padding:8px;background:#FFFFFF}
+.branches{margin:0;padding:0;list-style:none;columns:2;column-gap:18px;font-size:13.5px}
+.branches li{break-inside:avoid;padding:3px 0;border-bottom:1px dotted var(--hair)}
+.branches i{font-style:normal;color:var(--muted);font-size:12px;margin-right:6px}
+.views{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;padding:8px 0 44px}
+.views div{border:1.5px solid var(--hair);border-radius:14px;padding:14px;background:var(--mist)}
+.views b{display:block;font:600 15px var(--head);margin-bottom:2px}
+.views span{font-size:13px;color:var(--muted)}
+.empty{display:none;color:var(--muted);padding:20px 0}
+footer{border-top:1px solid var(--hair);padding:22px 0 40px;color:var(--muted);font-size:14px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media (max-width:900px){header.hero,.body{grid-template-columns:minmax(0,1fr)}.views{grid-template-columns:repeat(3,1fr)}h1{font-size:36px}.bar{flex-wrap:wrap}.bar input{width:100%}}
+@media (max-width:600px){.wrap{padding:0 18px}.book{grid-template-columns:minmax(0,1fr);border-top:8px solid var(--main)}.spine{display:none}.body{padding:20px}.branches{columns:1}.stats{gap:18px}}
+</style></head>
+<body><div class="wrap">
+<header class="hero">
+ <div>
+  <p class="kicker">a shelf of thinking, mapped</p>
+  <h1>Book Visuals with Phoebe</h1>
+  <p class="lede">Big books turned into one argument map each. Open a studio to fold, zoom, rearrange and annotate the ideas in six different views.</p>
+  <ul class="stats"><li><b>3</b><span>books mapped</span></li><li><b>182</b><span>topics to explore</span></li><li><b>6</b><span>ways to look at each</span></li></ul>
+ </div>
+ <svg class="pipe" viewBox="0 0 640 170" role="img" aria-label="How each page is made: a book is skimmed, its argument is mapped into one outline, and the outline becomes an explorable studio with six views.">
+ <g fill="none" stroke="#1F1E3D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M22 40 Q20 28 32 27 L104 25 Q116 26 116 38 L117 112 Q116 124 104 124 L33 125 Q21 124 22 112 Z" fill="#F5D3E6"/>
+  <path d="M40 46 L98 45 M40 60 L96 61 M40 74 L99 73 M40 88 L90 89 M40 102 L97 101" stroke-width="1.2"/>
+  <path d="M128 76 Q150 72 172 76 M165 70 L173 76 L165 82"/>
+  <path d="M186 40 Q184 28 196 27 L276 26 Q288 27 288 39 L289 112 Q288 124 276 124 L197 125 Q185 124 186 112 Z"/>
+  <path d="M200 48 L262 47 M200 62 L240 63 M200 76 L268 75 M200 90 L232 91" stroke-width="1.2" stroke-dasharray="5 4"/>
+  <path d="M300 76 Q322 80 344 76 M337 70 L345 76 L337 82"/>
+  <circle cx="400" cy="76" r="15" fill="#433A8E" stroke="#433A8E"/>
+  <path d="M415 70 Q440 52 462 46 M415 82 Q440 100 462 108 M385 70 Q370 56 362 50 M385 82 Q372 98 362 104"/>
+  <path d="M462 40 Q462 34 468 34 L492 34 Q498 34 498 40 L498 50 Q498 56 492 56 L468 56 Q462 56 462 50 Z" fill="#E3E4FD"/>
+  <path d="M462 102 Q462 96 468 96 L492 96 Q498 96 498 102 L498 112 Q498 118 492 118 L468 118 Q462 118 462 112 Z" fill="#A6D3FA"/>
+  <path d="M510 76 Q530 72 548 76 M541 70 L549 76 L541 82"/>
+  <path d="M560 30 Q558 22 568 22 L620 21 Q630 22 630 31 L631 122 Q630 131 620 131 L569 132 Q559 131 560 122 Z" stroke="#433A8E" stroke-width="2.4"/>
+  <path d="M570 38 L620 38 M570 60 L600 60 M570 82 L615 82 M570 104 L596 104" stroke="#433A8E" stroke-width="1.3"/>
+ </g>
+ <g font-family="Caveat, 'Bradley Hand', 'Comic Sans MS', cursive" font-size="17" fill="#1F1E3D" text-anchor="middle">
+  <text x="69" y="148">the book</text>
+  <text x="237" y="148">skim every chapter</text>
+  <text x="430" y="148">one argument map</text>
+  <text x="595" y="152" fill="#433A8E">6 views</text>
+ </g>
+</svg>
+</header>
+<div class="bar"><h2>The shelf</h2><input id="q" type="search" placeholder="Search books and topics" aria-label="Search books and topics"></div>
+<main class="shelf" id="shelf">
+<article class="book" data-q="how to solve it a new aspect of mathematical method - george polya (1945, 2nd ed. 1957) the plan almost always comes from a problem you have already solved: look at the unknown and find one with the same unknown. understand the problem devise a plan carry out the plan look back plan-finding moves plausible reasoning helping someone solve attitude">
+ <div class="spine"><span>How to Solve It</span></div>
+ <div class="body">
+  <div>
+   <h3>How to Solve It</h3>
+   <p class="sub">A New Aspect of Mathematical Method - George Polya (1945, 2nd ed. 1957)</p>
+   <p class="aha"><em>the big idea</em>The plan almost always comes from a problem you have already solved: look at the unknown and find one with the same unknown.</p>
+   <ul class="chips"><li>8 branches</li><li>52 topics</li><li class="g">The four phases</li><li class="g">The toolbox</li><li class="g">Coaching and attitude</li></ul>
+   <div class="acts"><a class="btn p" href="books/how-to-solve-it/how-to-solve-it-studio.html">Open the studio <small>(0.1 MB)</small></a><a class="btn s" href="books/how-to-solve-it/how-to-solve-it.xmind" download>Download .xmind</a></div>
+  </div>
+  <div class="right"><svg class="sketch" viewBox="0 0 640 190" role="img" aria-label="How Polya's method works: understand the problem, devise a plan, carry it out, look back. Looking back fills a store of solved problems, and that store is where the next plan comes from. When stuck on the plan, detour through a related problem.">
+  <g fill="none" stroke="#1F1E3D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M14 64 Q12 50 26 49 L122 47 Q136 48 135 62 L136 102 Q135 116 121 115 L27 117 Q13 116 14 102 Z"/>
+    <path d="M172 63 Q171 49 185 48 L281 49 Q294 50 294 63 L293 103 Q292 116 279 116 L186 115 Q172 115 172 102 Z" fill="#E3E4FD" stroke="#433A8E" stroke-width="2.4"/>
+    <path d="M331 62 Q330 48 344 48 L440 47 Q453 48 453 62 L454 102 Q453 116 439 116 L345 117 Q331 116 331 103 Z"/>
+    <path d="M490 62 Q490 49 504 48 L612 49 Q626 49 626 63 L625 103 Q625 116 611 116 L505 116 Q490 115 490 102 Z" fill="#A6D3FA"/>
+    <path d="M139 83 Q152 80 167 83 M160 77 L168 83 L160 89"/>
+    <path d="M298 83 Q311 86 326 83 M319 77 L327 83 L319 89"/>
+    <path d="M457 83 Q470 80 485 83 M478 77 L486 83 L478 89"/>
+    <path d="M300 150 Q298 138 312 137 L438 136 Q452 137 451 150 L452 172 Q451 184 437 184 L313 185 Q299 184 300 171 Z" stroke="#6B6A85" stroke-dasharray="5 4"/>
+    <path d="M556 120 C 560 150, 520 162, 456 162 M464 156 L455 162 L464 168" stroke="#1F1E3D"/>
+    <path d="M300 160 C 250 160, 232 146, 232 122 M226 130 L232 120 L238 130" stroke="#433A8E" stroke-width="2.4"/>
+    <path d="M196 46 C 190 22, 282 20, 276 44 M270 37 L276 45 L282 37" stroke="#433A8E" stroke-dasharray="4 4"/>
+  </g>
+  <g font-family="Caveat, 'Bradley Hand', 'Comic Sans MS', cursive" fill="#1F1E3D" text-anchor="middle" font-size="16">
+    <text x="75" y="76">1 Understand</text><text x="75" y="100">the problem</text>
+    <text x="233" y="76" fill="#433A8E">2 Devise</text><text x="233" y="100" fill="#433A8E">a plan</text>
+    <text x="392" y="76">3 Carry out</text><text x="392" y="100">check each step</text>
+    <text x="558" y="76">4 Look back</text><text x="558" y="100">check, reuse</text>
+    <text x="376" y="155">problems you have</text><text x="376" y="178">solved before</text>
+    <text x="232" y="16" font-size="15" fill="#433A8E">stuck? solve a related problem first</text>
+    <text x="160" y="178" font-size="15" fill="#433A8E">look at the unknown</text>
+    <text x="575" y="180" font-size="15" fill="#6B6A85">fills the store</text>
+  </g>
+</svg><ul class="branches"><li><i>Phase 1</i>Understand the problem</li><li><i>Phase 2</i>Devise a plan</li><li><i>Phase 3</i>Carry out the plan</li><li><i>Phase 4</i>Look back</li><li><i>Dictionary</i>Plan-finding moves</li><li><i>Dictionary</i>Plausible reasoning</li><li><i>Part I</i>Helping someone solve</li><li><i>Dictionary</i>Attitude</li></ul></div>
+ </div>
+</article><article class="book" data-q="selected works of mao zedong selected works of mao zedong, vols 1-7 (jinghuo edition), 1925-1976 one method runs through all seven volumes: investigate the concrete case, find the principal contradiction, act on it, then test the result in practice. who are our friends, who are our enemies red bases in the countryside on practice and on contradiction strategy of a weaker army new democracy and the yan&#x27;an rectification from civil war to the new state building a socialist state great leap and the lushan turn cultural revolution and the opening to the us">
+ <div class="spine"><span>Selected Works of Mao Zedong</span></div>
+ <div class="body">
+  <div>
+   <h3>Selected Works of Mao Zedong</h3>
+   <p class="sub">Selected Works of Mao Zedong, Vols 1-7 (Jinghuo edition), 1925-1976</p>
+   <p class="aha"><em>the big idea</em>One method runs through all seven volumes: investigate the concrete case, find the principal contradiction, act on it, then test the result in practice.</p>
+   <ul class="chips"><li>9 branches</li><li>65 topics</li><li class="g">Winning power 1925-1949</li><li class="g">The method</li><li class="g">Ruling 1949-1976</li></ul>
+   <div class="acts"><a class="btn p" href="books/mao-selected-works/mao-selected-works-studio.html">Open the studio <small>(0.1 MB)</small></a><a class="btn s" href="books/mao-selected-works/mao-selected-works.xmind" download>Download .xmind</a></div>
+  </div>
+  <div class="right"><svg class="sketch" viewBox="0 0 620 170" role="img" aria-label="The method that runs through the book: investigate the concrete case, find the principal contradiction, act through the masses, test in practice, and loop back.">
+  <g fill="none" stroke="#1F1E3D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M14 38 Q12 24 26 23 L120 21 Q134 22 133 36 L134 78 Q133 92 119 91 L27 93 Q13 92 14 78 Z" fill="#A6D3FA"/>
+    <path d="M168 37 Q167 23 181 22 L275 23 Q288 24 288 37 L287 79 Q286 92 273 92 L182 91 Q168 91 168 78 Z" stroke="#433A8E" stroke-width="2.4"/>
+    <path d="M323 36 Q322 22 336 22 L431 21 Q444 22 444 36 L445 78 Q444 92 430 92 L337 93 Q323 92 323 79 Z"/>
+    <path d="M478 36 Q478 23 492 22 L592 23 Q606 23 606 37 L605 79 Q605 92 591 92 L493 92 Q478 91 478 78 Z" fill="#F5D3E6"/>
+    <path d="M137 57 Q150 54 163 57 M156 51 L164 57 L156 63"/>
+    <path d="M292 57 Q305 60 318 57 M311 51 L319 57 L311 63"/>
+    <path d="M448 57 Q461 54 474 57 M467 51 L475 57 L467 63"/>
+    <path d="M542 96 C 540 140, 330 142, 74 138 C 60 136, 70 110, 74 98" stroke="#433A8E" stroke-width="2.2"/>
+    <path d="M67 106 L74 96 L80 107" stroke="#433A8E" stroke-width="2.2"/>
+    <circle cx="228" cy="57" r="44" stroke="#433A8E" stroke-width="1.2" stroke-dasharray="3 5"/>
+  </g>
+  <g font-family="Caveat, 'Bradley Hand', 'Comic Sans MS', cursive" fill="#1F1E3D" text-anchor="middle" font-size="16">
+    <text x="74" y="52">Investigate</text><text x="74" y="74">the real case</text>
+    <text x="228" y="52" fill="#433A8E">Find the main</text><text x="228" y="74" fill="#433A8E">contradiction</text>
+    <text x="384" y="52">Act through</text><text x="384" y="74">the masses</text>
+    <text x="542" y="52">Test it</text><text x="542" y="74">in practice</text>
+    <text x="310" y="162" font-size="17" fill="#6B6A85">loop back - theory gets corrected by the next round of practice</text>
+  </g>
+</svg><ul class="branches"><li><i>1925-27</i>Who are our friends, who are our enemies</li><li><i>1928-34</i>Red bases in the countryside</li><li><i>1937</i>On Practice and On Contradiction</li><li><i>1936-38</i>Strategy of a weaker army</li><li><i>1939-45</i>New Democracy and the Yan&#x27;an rectification</li><li><i>1945-49</i>From civil war to the new state</li><li><i>1949-57</i>Building a socialist state</li><li><i>1958-65</i>Great Leap and the Lushan turn</li><li><i>1966-76</i>Cultural Revolution and the opening to the US</li></ul></div>
+ </div>
+</article><article class="book" data-q="the age of ai and our human future - kissinger, schmidt, huttenlocher (2021) at every turn humanity has three options: confine ai, partner with it, or defer to it. where we are how we got here from turing to today global network platforms security and world order ai and human identity ai and the future">
+ <div class="spine"><span>The Age of AI</span></div>
+ <div class="body">
+  <div>
+   <h3>The Age of AI</h3>
+   <p class="sub">And Our Human Future - Kissinger, Schmidt, Huttenlocher (2021)</p>
+   <p class="aha"><em>the big idea</em>At every turn humanity has three options: confine AI, partner with it, or defer to it.</p>
+   <ul class="chips"><li>7 branches</li><li>65 topics</li><li>15 illustrated styles</li><li class="g">What AI is</li><li class="g">AI and power</li><li class="g">AI and us</li></ul>
+   <div class="acts"><a class="btn p" href="books/age-of-ai/age-of-ai-studio.html">Open the studio <small>(4.9 MB)</small></a><a class="btn s" href="books/age-of-ai/age-of-ai.xmind" download>Download .xmind</a></div>
+  </div>
+  <div class="right"><svg class="sketch" viewBox="0 0 620 150" role="img" aria-label="How the book says AI work happens: a human sets the goal, the AI trains on data, the AI finds patterns humans cannot see, and a human must judge what to do with them.">
+  <g fill="none" stroke="#1F1E3D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M14 38 Q12 24 26 23 L120 21 Q134 22 133 36 L134 78 Q133 92 119 91 L27 93 Q13 92 14 78 Z"/>
+    <path d="M168 37 Q167 23 181 22 L275 23 Q288 24 288 37 L287 79 Q286 92 273 92 L182 91 Q168 91 168 78 Z"/>
+    <path d="M323 36 Q322 22 336 22 L431 21 Q444 22 444 36 L445 78 Q444 92 430 92 L337 93 Q323 92 323 79 Z" fill="#A6D3FA"/>
+    <path d="M478 36 Q478 23 492 22 L592 23 Q606 23 606 37 L605 79 Q605 92 591 92 L493 92 Q478 91 478 78 Z" stroke="#433A8E" stroke-width="2.4"/>
+    <path d="M137 57 Q150 54 163 57 M156 51 L164 57 L156 63"/>
+    <path d="M292 57 Q305 60 318 57 M311 51 L319 57 L311 63"/>
+    <path d="M448 57 Q461 54 474 57 M467 51 L475 57 L467 63"/>
+    <path d="M40 118 C 180 130, 420 104, 580 116" stroke="#433A8E" stroke-width="2.2"/>
+    <path d="M572 110 L582 116 L571 122" stroke="#433A8E" stroke-width="2.2"/>
+  </g>
+  <g font-family="Caveat, 'Bradley Hand', 'Comic Sans MS', cursive" fill="#1F1E3D" text-anchor="middle" font-size="16">
+    <text x="74" y="52">Human sets</text><text x="74" y="74">the goal</text>
+    <text x="228" y="52">AI trains</text><text x="228" y="74">on data</text>
+    <text x="384" y="52">spots patterns</text><text x="384" y="74">we cannot see</text>
+    <text x="542" y="50" fill="#433A8E">Human judges:</text><text x="542" y="70" fill="#433A8E">confine, partner,</text><text x="542" y="86" fill="#433A8E">or defer</text>
+    <text x="310" y="144" font-size="17" fill="#6B6A85">the partnership the whole book is about</text>
+  </g>
+</svg><ul class="branches"><li><i>Now</i>Where We Are</li><li><i>Plato to Kant</i>How We Got Here</li><li><i>1950 - 2021</i>From Turing to Today</li><li><i>Platforms</i>Global Network Platforms</li><li><i>Security</i>Security and World Order</li><li><i>Identity</i>AI and Human Identity</li><li><i>Next</i>AI and the Future</li></ul></div>
+ </div>
+</article>
+</main>
+<p class="empty" id="empty">No book matches that search.</p>
+<div class="bar"><h2>Inside every studio</h2></div>
+<section class="views"><div><b>Mind map</b><span>fold, zoom, edit</span></div><div><b>Cards</b><span>lists, steps, cycles</span></div><div><b>Illustrated</b><span>picture cards</span></div><div><b>Canvas</b><span>drag ideas around</span></div><div><b>Timeline</b><span>the arc in order</span></div><div><b>Outline</b><span>plain text</span></div></section>
+<footer><span>Made by Phoebe Fu. Every map is written in my own words; open a studio and edit it, then Save HTML to keep your copy.</span><a href="https://phoebefu6.github.io/">More from Phoebe</a></footer>
+</div>
+<script>
+const q=document.getElementById('q'),books=[...document.querySelectorAll('.book')],empty=document.getElementById('empty');
+q.addEventListener('input',()=>{const t=q.value.trim().toLowerCase();let n=0;books.forEach(b=>{const on=!t||b.dataset.q.includes(t);b.style.display=on?'':'none';n+=on});empty.style.display=n?'none':'block'});
+</script>
+</body></html>
